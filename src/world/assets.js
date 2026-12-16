@@ -1,8 +1,10 @@
 // Assets reais (CC0, Poly Haven) quando existirem em /assets/ph/.
 // Sem eles o site funciona com as texturas procedurais.
 import * as THREE from 'three';
-import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { SimplifyModifier } from 'three/addons/modifiers/SimplifyModifier.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+const SIMPLIFY = {};
 
 const BASE = '/assets/ph/';
 function allStrings(o, out = []) {
@@ -11,7 +13,8 @@ function allStrings(o, out = []) {
   return out;
 }
 
-export async function loadAssets(renderer) {
+export async function loadAssets(renderer, quality = 'high') {
+  const maps = quality === 'high' || quality === 'ultra'; // médio (GPU integrada): só a cor
   let man;
   try { const r = await fetch(BASE + 'manifest.json'); if (!r.ok) return null; man = await r.json(); } catch { return null; }
   const files = allStrings(man).filter((s) => /\.(jpg|jpeg|png|webp|hdr|gltf|glb)$/i.test(s));
@@ -21,21 +24,15 @@ export async function loadAssets(renderer) {
   const tl = new THREE.TextureLoader();
   const tex = (u, srgb) => new Promise((res) => { if (!u) return res(null); tl.load(u, (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; res(t); }, undefined, () => res(null)); });
   const jobs = [];
-  // céu real → luz ambiente e reflexos
-  const hdr = find('venice_sunset', /\.hdr$/i) || find('', /\.hdr$/i);
-  if (hdr) jobs.push(new HDRLoader().loadAsync(hdr).then((t) => {
-    t.mapping = THREE.EquirectangularReflectionMapping;
-    const pm = new THREE.PMREMGenerator(renderer); A.env = pm.fromEquirectangular(t).texture; pm.dispose(); t.dispose();
-  }).catch(() => {}));
-  const hdrIn = find('photostudio', /\.hdr$/i);
-  if (hdrIn) jobs.push(new HDRLoader().loadAsync(hdrIn).then((t) => { t.mapping = THREE.EquirectangularReflectionMapping; const pm = new THREE.PMREMGenerator(renderer); A.envInterior = pm.fromEquirectangular(t).texture; pm.dispose(); t.dispose(); }).catch(() => {}));
-  for (const id of ['precast_concrete_wall', 'wood_floor', 'marble_01', 'sandstone_cracks', 'white_plaster_02', 'asphalt_02', 'granite_tile']) {
-    jobs.push(Promise.all([tex(find(id, /diff.*\.(jpg|png|webp)$/i), true), tex(find(id, /nor_gl.*\.(jpg|png|webp)$/i)), tex(find(id, /(rough|arm).*\.(jpg|png|webp)$/i))]).then(([map, normalMap, roughnessMap]) => { if (map) A.textures[id] = { map, normalMap, roughnessMap }; }));
+  for (const id of ['wood_floor', 'marble_01', 'white_plaster_02', 'granite_tile']) {
+    jobs.push(Promise.all([tex(find(id, /diff.*\.(jpg|png|webp)$/i), true), maps ? tex(find(id, /nor_gl.*\.(jpg|png|webp)$/i)) : null, null]).then(([map, normalMap, roughnessMap]) => { if (map) A.textures[id] = { map, normalMap, roughnessMap }; }));
   }
   const gl = new GLTFLoader();
-  for (const id of ['sofa_03', 'mid_century_lounge_chair', 'modern_coffee_table_01', 'dining_chair_02', 'bar_chair_round_01', 'potted_plant_02', 'potted_plant_04', 'modern_ceiling_lamp_01']) {
+  for (const id of ['mid_century_lounge_chair', 'modern_coffee_table_01', 'dining_chair_02', 'bar_chair_round_01', 'potted_plant_04']) {
     const u = find(id, /\.(gltf|glb)$/i); if (!u) continue;
-    jobs.push(gl.loadAsync(u).then((g) => { A.models[id] = g.scene; }).catch(() => {}));
+    jobs.push(gl.loadAsync(u).then((g) => {
+      if (SIMPLIFY[id]) { const t0 = performance.now(); g.scene.traverse((m) => { if (m.isMesh) { const geo = mergeVertices(m.geometry); const n = Math.floor(geo.attributes.position.count * SIMPLIFY[id]); m.geometry = new SimplifyModifier().modify(geo, n); } }); console.log('simplify', id, Math.round(performance.now() - t0) + 'ms'); }
+      A.models[id] = g.scene; }).catch(() => {}));
   }
   await Promise.all(jobs);
   return A;
@@ -61,16 +58,22 @@ export function applyTextures(M, A) {
   }
 }
 
-/** coloca um modelo encaixado numa caixa-alvo (largura x profundidade), no piso */
-export function place(group, src, { x, y = 0, z, w, rot = 0, h }) {
-  if (!src) return null;
-  const o = src.clone(true);
-  const box = new THREE.Box3().setFromObject(o); const s = new THREE.Vector3(); box.getSize(s);
-  const k = h ? h / s.y : w / Math.max(s.x, s.z);
-  o.scale.setScalar(k);
-  const b2 = new THREE.Box3().setFromObject(o); const c = new THREE.Vector3(); b2.getCenter(c);
-  const piv = new THREE.Group(); o.position.set(-c.x, -b2.min.y, -c.z); piv.add(o);
-  piv.position.set(x, y, z); piv.rotation.y = rot;
-  piv.traverse((m) => { if (m.isMesh) { m.castShadow = false; m.receiveShadow = true; } });
-  group.add(piv); return piv;
+/** coloca N cópias de um modelo encaixadas no piso: 1 InstancedMesh por parte (poucas chamadas de desenho) */
+export function placeMany(group, src, list) {
+  if (!src || !list.length) return;
+  src.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(src); const s = new THREE.Vector3(); box.getSize(s); const c = new THREE.Vector3(); box.getCenter(c);
+  const parts = []; src.traverse((m) => { if (m.isMesh) parts.push(m); });
+  const M4 = new THREE.Matrix4(), T = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
+  for (const part of parts) {
+    const im = new THREE.InstancedMesh(part.geometry, part.material, list.length);
+    list.forEach((o, i) => {
+      const k = o.h ? o.h / s.y : o.w / Math.max(s.x, s.z);
+      T.makeTranslation(-c.x, -box.min.y, -c.z);
+      M4.compose(new THREE.Vector3(o.x, o.y || 0, o.z), Q.setFromAxisAngle(Y, o.rot || 0), new THREE.Vector3(k, k, k)).multiply(T).multiply(part.matrixWorld);
+      im.setMatrixAt(i, M4);
+    });
+    im.castShadow = false; im.receiveShadow = true; im.frustumCulled = false;
+    group.add(im);
+  }
 }

@@ -288,7 +288,7 @@ export function buildBuilding(M, quality) {
       rail.box((b.x0 + b.x1) / 2, y0k + 0.55, b.z1 - 0.02, b.x1 - b.x0, 1.1, 0.03, F(0.3, 0.6));
       if (k === VISIT_FLOOR || k === VISIT_FLOOR + 1) {
         // andar visitado: folhagem fina (vários tufos pequenos, normais suaves)
-        for (let x = b.x0 + 0.3; x < b.x1 - 0.2; x += 0.16) for (let j = 0; j < 2; j++) leaf.blob(x + (R() - 0.5) * 0.14, y0k + 0.3 + R() * 0.22, b.z1 - 0.32 + (R() - 0.5) * 0.22, 0.12 + R() * 0.08, 0.1 + R() * 0.12, 0.12 + R() * 0.06, F(0.5, 0.95, 1), { color: leafCol(), detail: 2, jitter: 0.5, smooth: true });
+        for (let x = b.x0 + 0.3; x < b.x1 - 0.2; x += 0.2) leaf.blob(x + (R() - 0.5) * 0.14, y0k + 0.3 + R() * 0.22, b.z1 - 0.32 + (R() - 0.5) * 0.22, 0.12 + R() * 0.08, 0.1 + R() * 0.12, 0.12 + R() * 0.06, F(0.5, 0.95, 1), { color: leafCol(), detail: 1, jitter: 0.5, smooth: true });
       } else for (let x = b.x0 + 0.5; x < b.x1 - 0.3; x += 0.55) leaf.blob(x + (R() - 0.5) * 0.2, y0k + 0.34, b.z1 - 0.32, 0.38, 0.28 + R() * 0.22, 0.26, F(0.5, 0.95, 1), { color: leafCol(), detail: 0 });
       if (k % 2 === 0) { leaf.blob(b.x0 + 0.8, y0k + 1.4, b.z1 - 0.8, 0.7, 1.1, 0.7, F(0.6, 1), { color: leafCol() }); get('woodDark').cyl(b.x0 + 0.8, y0k, b.z1 - 0.8, 0.45, 0.6, 10, F(0.5, 0.8)); }
       const bAbove = k + 1 <= FLOORS ? balconyFor(k + 1) : null;
@@ -325,10 +325,10 @@ export function buildBuilding(M, quality) {
   pav.box(0, 0.03, 0, 48, 0.06, 40, LS(0.0, 0.3));
   for (const [x, z, sx, sz] of [[-18, 14, 9, 7], [18, 14, 7, 7], [-19, -12, 7, 10], [18, -13, 8, 9], [-13, 17.5, 6, 3]]) {
     get('travertine').box(x, 0.3, z, sx, 0.6, sz, LS(0.2, 0.5));
-    for (let i = 0; i < 6; i++) leaf.blob(x + (R() - 0.5) * sx * 0.8, 0.9, z + (R() - 0.5) * sz * 0.8, 0.8 + R() * 0.6, 0.6 + R() * 0.5, 0.8 + R() * 0.6, LS(0.3, 0.7), { color: leafCol(), detail: 2, jitter: 0.35, smooth: true });
+    for (let i = 0; i < 6; i++) leaf.blob(x + (R() - 0.5) * sx * 0.8, 0.9, z + (R() - 0.5) * sz * 0.8, 0.8 + R() * 0.6, 0.6 + R() * 0.5, 0.8 + R() * 0.6, LS(0.3, 0.7), { color: leafCol(), detail: 1, jitter: 0.35, smooth: true });
     const tx = x + (R() - 0.5) * 2, tz = z + (R() - 0.5) * 2;
     get('woodDark').cyl(tx, 0.6, tz, 0.18, 4, 8, LS(0.4, 0.7, 0, 0.6), { r2: 0.12 });
-    leaf.blob(tx, 6, tz, 3, 2.4, 3, LS(0.5, 0.9), { color: leafCol(), detail: 3, jitter: 0.3, smooth: true });
+    leaf.blob(tx, 6, tz, 3, 2.4, 3, LS(0.5, 0.9), { color: leafCol(), detail: 2, jitter: 0.3, smooth: true });
   }
   get('glass').box(8, 0.08, 14.5, 9, 0.04, 4, LS(0.5, 0.8)); // espelho d'água
 

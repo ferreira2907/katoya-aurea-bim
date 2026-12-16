@@ -1,7 +1,7 @@
 // Interiores que o visitante percorre: lobby (térreo), elevador panorâmico e
 // o apartamento do 18º — a mesma planta do modelo BIM, agora mobiliada.
 import * as THREE from 'three';
-import { place } from './assets.js';
+import { placeMany } from './assets.js';
 import { GeoBuilder } from './builder.js';
 import { PLATE, LOBBY_H, ELEVATOR, CORE, ENTRY_DOOR, BALCONY, VISIT_FLOOR, floorBase, FLOOR_H, SLAB_T } from '../data/layout.js';
 
@@ -174,15 +174,12 @@ export function buildApartment(M, A = null) {
   g.add(glow(9.6, 1.85, 3.4, 1.2, 0.5));
   if (A && A.models) {
     const m = A.models;
-    place(g, m.modern_coffee_table_01, { x: 6.3, z: 5.4, w: 1.6 });
-    place(g, m.mid_century_lounge_chair, { x: 5.2, z: 7.3, w: 0.9, rot: Math.PI - 0.3 });
-    place(g, m.mid_century_lounge_chair, { x: 7.6, z: 7.3, w: 0.9, rot: Math.PI + 0.3 });
-    for (const x of [-2.9, -2.1, -1.4, -0.6]) for (const s of [-1, 1]) place(g, m.dining_chair_02, { x, z: 4.6 + s * 0.95, h: 0.95, rot: s > 0 ? Math.PI : 0 });
-    for (const x of [-9.0, -8.0, -7.0]) place(g, m.bar_chair_round_01, { x, z: 5.95, h: 1.0, rot: Math.PI });
-    place(g, m.potted_plant_02, { x: 10.6, z: 6.8, h: 1.6 });
-    place(g, m.potted_plant_04, { x: 2.6, z: 2.0, h: 1.3 });
-    place(g, m.potted_plant_02, { x: -10.8, z: 10.8, h: 1.4 });
-    place(g, m.potted_plant_04, { x: 8.8, z: -3.0, h: 1.1 });
+    placeMany(g, m.modern_coffee_table_01, [{ x: 6.3, z: 5.4, w: 1.6 }]);
+    placeMany(g, m.mid_century_lounge_chair, [{ x: 5.2, z: 7.3, w: 0.9, rot: Math.PI - 0.3 }, { x: 7.6, z: 7.3, w: 0.9, rot: Math.PI + 0.3 }]);
+    const chairs = []; for (const x of [-2.9, -2.1, -1.4, -0.6]) for (const s of [-1, 1]) chairs.push({ x, z: 4.6 + s * 0.95, h: 0.95, rot: s > 0 ? Math.PI : 0 });
+    placeMany(g, m.dining_chair_02, chairs);
+    placeMany(g, m.bar_chair_round_01, [-9.0, -8.0, -7.0].map((x) => ({ x, z: 5.95, h: 1.0, rot: Math.PI })));
+    placeMany(g, m.potted_plant_04, [{ x: 10.6, z: 6.8, h: 1.5 }, { x: 2.6, z: 2.0, h: 1.3 }, { x: -10.8, z: 10.8, h: 1.3 }, { x: 8.8, z: -3.0, h: 1.1 }]);
   }
   return { group: g, pivot, slides };
 }

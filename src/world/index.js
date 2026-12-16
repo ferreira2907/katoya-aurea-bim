@@ -28,7 +28,7 @@ export class World {
 
   async build(onProgress = () => {}) {
     const q = this.quality;
-    const assetsP = q === 'low' || /noassets/.test(location.search) ? Promise.resolve(null) : loadAssets(this.renderer);
+    const assetsP = q === 'low' || /noassets/.test(location.search) ? Promise.resolve(null) : loadAssets(this.renderer, q);
     const tex = await buildTextures(q, (f) => onProgress(f * 0.35));
     const A = (this.assets = await assetsP);
     const env = (A && A.env) || buildEnvMap(this.renderer);
