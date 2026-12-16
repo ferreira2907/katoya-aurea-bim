@@ -20,6 +20,7 @@ const browser = await chromium.launch({
 const results = [];
 for (const s of SETS) {
   if (only && !s.name.toLowerCase().includes(only.toLowerCase())) continue;
+  try {
   const ctx = await browser.newContext({ viewport: { width: s.w, height: s.h }, deviceScaleFactor: s.dpr, isMobile: !!s.mobile, hasTouch: !!s.mobile });
   const page = await ctx.newPage();
   const t0 = Date.now();
@@ -31,12 +32,13 @@ for (const s of SETS) {
   results.push({ set: s.name, readyMs: ready, ...b });
   console.log(s.name, JSON.stringify(Object.fromEntries(Object.entries(b.phases).map(([k, v]) => [k, { fps: v.fps, p95: v.frameMs.p95, over50: v.over50ms }]))));
   await ctx.close();
+  } catch (e) { console.log(s.name, 'FALHOU:', e.message); results.push({ set: s.name, error: e.message, phases: {}, renderPx: [0, 0], loadMs: 0 }); }
 }
 await browser.close();
-const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') + (only ? '-' + only.replace(/\W+/g, '') : '');
 fs.mkdirSync('docs', { recursive: true });
 fs.writeFileSync(`docs/perf-${stamp}.json`, JSON.stringify({ host: os.hostname(), cpu: os.cpus()[0]?.model, results }, null, 2));
-let md = `# Testes de desempenho · ${stamp}\n\nMáquina: ${os.cpus()[0]?.model} · GPU: ${results[0]?.gpu}\n\n| Tela | Fase | FPS | quadro p95 (ms) | > 33 ms | > 50 ms | CPU/quadro (ms) | resolução renderizada | memória JS (MB) | shaders compilados na rolagem |\n|---|---|---|---|---|---|---|---|---|---|\n`;
+let md = `# Testes de desempenho · ${stamp}\n\nMáquina: ${os.cpus()[0]?.model} · GPU: ${results.find((r) => r.gpu)?.gpu} · qualidade: ${results.map((r) => r.quality).join('/')}\n\n| Tela | Fase | FPS | quadro p95 (ms) | > 33 ms | > 50 ms | CPU/quadro (ms) | resolução renderizada | memória JS (MB) | shaders compilados na rolagem |\n|---|---|---|---|---|---|---|---|---|---|\n`;
 for (const r of results) for (const [k, v] of Object.entries(r.phases)) md += `| ${r.set} | ${k} | ${v.fps} | ${v.frameMs.p95} | ${v.over33ms} | ${v.over50ms} | ${v.cpuMs.avg} | ${r.renderPx.join('×')} | ${v.jsHeapMB} | ${r.programsNow - r.programsAfterWarmup} |\n`;
 md += `\nCarregamento até o 1º quadro: ${results.map((r) => `${r.set} ${(r.loadMs / 1000).toFixed(1)} s`).join(' · ')}\n`;
 fs.writeFileSync(`docs/perf-${stamp}.md`, md);

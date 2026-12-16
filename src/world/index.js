@@ -168,7 +168,10 @@ export class World {
     // sombras: só recalcula quando o modelo muda de forma
     let changed = false;
     for (let i = 0; i < 16; i++) if (Math.abs(C[i] - this.lastChan[i]) > 1e-4) { changed = true; this.lastChan[i] = C[i]; }
-    if (changed || CUT_PLANE.constant < 1e4) this.renderer.shadowMap.needsUpdate = true;
+    // sombras: no máximo 1 recálculo a cada 3 quadros enquanto o modelo muda (+1 final quando para)
+    this._shadowDirty = this._shadowDirty || changed || CUT_PLANE.constant < 1e4;
+    this._shadowTick = (this._shadowTick || 0) + 1;
+    if (this._shadowDirty && (this._shadowTick >= 3 || !changed)) { this.renderer.shadowMap.needsUpdate = true; this._shadowDirty = changed; this._shadowTick = 0; }
 
     this.state.build = C[CH.BUILD];
     this.state.floor = Math.min(FLOORS, Math.max(0, Math.floor((C[CH.BUILD] - 0.02) / 0.042)));

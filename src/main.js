@@ -16,7 +16,13 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
 const small = Math.min(screen.width, screen.height) < 820;
 const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
-const quality = qs.get('q') || (coarse && small ? 'low' : weak ? 'low' : 'high');
+// GPU integrada (Intel Iris/UHD, AMD Radeon Graphics de notebook) → nível "medium"
+function gpuName() {
+  try { const g = document.createElement('canvas').getContext('webgl2'); const d = g.getExtension('WEBGL_debug_renderer_info'); const n = d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return n || ''; } catch { return ''; }
+}
+const GPU = gpuName();
+const integrated = /Intel|Iris|UHD|HD Graphics|Radeon\(TM\) Graphics|Radeon Graphics|Mali|Adreno|PowerVR/i.test(GPU) && !/Arc/i.test(GPU);
+const quality = qs.get('q') || (coarse && small ? 'low' : weak ? 'low' : integrated ? 'medium' : 'high');
 
 const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: quality !== 'low', powerPreference: 'high-performance', stencil: false, alpha: false });
@@ -25,14 +31,14 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.localClippingEnabled = true;
 renderer.shadowMap.enabled = quality !== 'low';
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = quality === 'medium' ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false; // sombras só quando o modelo muda
 renderer.setClearColor(0x16161a);
 
 const governor = new Governor(renderer, {
   max: Math.min(devicePixelRatio || 1, quality === 'low' ? 1.5 : 2),
   min: quality === 'low' ? 0.55 : 0.65,
-  maxPixels: quality === 'low' ? 1.3e6 : quality === 'ultra' ? 8.3e6 : 3.7e6, // 4K renderiza em ~1440p e o navegador amplia
+  maxPixels: quality === 'low' ? 1.3e6 : quality === 'medium' ? 1.5e6 : quality === 'ultra' ? 8.3e6 : 3.7e6, // 4K renderiza em ~1440p e o navegador amplia
 });
 
 const world = new World(renderer, quality);
@@ -108,7 +114,7 @@ async function boot() {
     loop.add(() => {
       if ((loop._n = (loop._n || 0) + 1) % 30) return;
       const s = monitor.stats(); if (!s) return;
-      el.textContent = `ÁUREA · perf ${phase}\nqualidade ${quality} · dpr ${governor.ratio.toFixed(2)} · ${renderer.domElement.width}×${renderer.domElement.height}\nfps ${s.fps} · quadro p95 ${s.frameMs.p95} ms · máx ${s.frameMs.max}\n>33ms ${s.over33ms} · >50ms ${s.over50ms} · CPU ${s.cpuMs.avg} ms\n` +
+      el.textContent = `ÁUREA · perf ${phase}\n${GPU}\nqualidade ${quality} · dpr ${governor.ratio.toFixed(2)} · ${renderer.domElement.width}×${renderer.domElement.height}\nfps ${s.fps} · quadro p95 ${s.frameMs.p95} ms · máx ${s.frameMs.max}\n>33ms ${s.over33ms} · >50ms ${s.over50ms} · CPU ${s.cpuMs.avg} ms\n` +
         Object.entries(memInfo(renderer)).map(([k, v]) => `${k} ${v}`).join(' · ') + `\ncarregamento ${(loadMs / 1000).toFixed(2)} s`;
     }, 90);
     if (qs.has('bench')) {
@@ -118,7 +124,7 @@ async function boot() {
       console.log('BENCH', JSON.stringify(window.__bench));
     }
   }
-  window.__aurea = { world, lenis, renderer, monitor, governor, at, loadMs, quality };
+  window.__aurea = { world, lenis, renderer, monitor, governor, at, loadMs, quality, gpu: GPU };
 }
 
 boot().catch((e) => { console.error(e); document.getElementById('ld-pct').textContent = 'erro: ' + e.message; });

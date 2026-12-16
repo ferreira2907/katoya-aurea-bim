@@ -57,7 +57,7 @@ export function buildLights(quality) {
   sun.target.position.set(0, 25, 0);
   if (quality !== 'low') {
     sun.castShadow = true;
-    const s = quality === 'ultra' ? 4096 : 2048;
+    const s = quality === 'ultra' ? 4096 : quality === 'medium' ? 1024 : 2048;
     sun.shadow.mapSize.set(s, s);
     const c = sun.shadow.camera; c.left = -70; c.right = 70; c.top = 95; c.bottom = -40; c.near = 60; c.far = 420;
     sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
@@ -69,7 +69,7 @@ export function buildLights(quality) {
 
 /** cidade: um InstancedMesh com janelas procedurais (acesas ao entardecer) */
 export function buildCity(quality) {
-  const count = quality === 'low' ? 420 : quality === 'ultra' ? 1500 : 1000;
+  const count = quality === 'low' ? 420 : quality === 'medium' ? 650 : quality === 'ultra' ? 1500 : 1000;
   const geo = new THREE.BoxGeometry(1, 1, 1); geo.translate(0, 0.5, 0);
   const mat = new THREE.MeshStandardMaterial({ roughness: 0.75, metalness: 0.15 });
   mat.onBeforeCompile = (sh) => {
