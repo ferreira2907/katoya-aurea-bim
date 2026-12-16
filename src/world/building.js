@@ -325,10 +325,10 @@ export function buildBuilding(M, quality) {
   pav.box(0, 0.03, 0, 48, 0.06, 40, LS(0.0, 0.3));
   for (const [x, z, sx, sz] of [[-18, 14, 9, 7], [18, 14, 7, 7], [-19, -12, 7, 10], [18, -13, 8, 9], [-13, 17.5, 6, 3]]) {
     get('travertine').box(x, 0.3, z, sx, 0.6, sz, LS(0.2, 0.5));
-    for (let i = 0; i < 6; i++) leaf.blob(x + (R() - 0.5) * sx * 0.8, 0.9, z + (R() - 0.5) * sz * 0.8, 0.8 + R() * 0.6, 0.6 + R() * 0.5, 0.8 + R() * 0.6, LS(0.3, 0.7), { color: leafCol() });
+    for (let i = 0; i < 6; i++) leaf.blob(x + (R() - 0.5) * sx * 0.8, 0.9, z + (R() - 0.5) * sz * 0.8, 0.8 + R() * 0.6, 0.6 + R() * 0.5, 0.8 + R() * 0.6, LS(0.3, 0.7), { color: leafCol(), detail: 2, jitter: 0.35, smooth: true });
     const tx = x + (R() - 0.5) * 2, tz = z + (R() - 0.5) * 2;
     get('woodDark').cyl(tx, 0.6, tz, 0.18, 4, 8, LS(0.4, 0.7, 0, 0.6), { r2: 0.12 });
-    leaf.blob(tx, 6, tz, 3, 2.4, 3, LS(0.5, 0.9), { color: leafCol() });
+    leaf.blob(tx, 6, tz, 3, 2.4, 3, LS(0.5, 0.9), { color: leafCol(), detail: 3, jitter: 0.3, smooth: true });
   }
   get('glass').box(8, 0.08, 14.5, 9, 0.04, 4, LS(0.5, 0.8)); // espelho d'água
 

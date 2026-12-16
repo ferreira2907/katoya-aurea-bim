@@ -98,7 +98,7 @@ export function buildElevator(M) {
 
 /* ───────── apartamento do 18º ───────── */
 export function buildApartment(M, A = null) {
-  const has = (id) => !!(A && A.models && A.models[id]);
+  const has = (id) => id !== 'sofa_03' && !!(A && A.models && A.models[id]);
   const g = new THREE.Group(); g.name = 'apt';
   const base = floorBase(VISIT_FLOOR); g.position.y = base;
   const B = {}; const get = (k) => (B[k] ||= new GeoBuilder());
@@ -174,7 +174,6 @@ export function buildApartment(M, A = null) {
   g.add(glow(9.6, 1.85, 3.4, 1.2, 0.5));
   if (A && A.models) {
     const m = A.models;
-    place(g, m.sofa_03, { x: 6.0, z: 3.5, w: 4.0, rot: 0 });
     place(g, m.modern_coffee_table_01, { x: 6.3, z: 5.4, w: 1.6 });
     place(g, m.mid_century_lounge_chair, { x: 5.2, z: 7.3, w: 0.9, rot: Math.PI - 0.3 });
     place(g, m.mid_century_lounge_chair, { x: 7.6, z: 7.3, w: 0.9, rot: Math.PI + 0.3 });

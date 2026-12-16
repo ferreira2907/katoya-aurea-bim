@@ -44,16 +44,19 @@ export async function loadAssets(renderer) {
 /** aplica as texturas fotográficas nos materiais (mantendo a escala em metros do modelo) */
 export function applyTextures(M, A) {
   if (!A) return;
-  const map = { concrete: ['precast_concrete_wall', 2.4], concreteDark: ['precast_concrete_wall', 2.4], wood: ['wood_floor', 1.6], woodDark: ['wood_floor', 1.6], marble: ['marble_01', 1.8], travertine: ['sandstone_cracks', 2.0], plaster: ['white_plaster_02', 2.0], paving: ['granite_tile', 2.0] };
+  const map = { concrete: ['white_plaster_02', 3.0], concreteDark: ['white_plaster_02', 3.0], wood: ['wood_floor', 1.6], woodDark: ['wood_floor', 1.6], marble: ['marble_01', 1.8], travertine: ['marble_01', 2.6], paving: ['granite_tile', 2.0] };
   for (const [k, [id, meters]] of Object.entries(map)) {
     const t = A.textures[id]; const m = M[k]; if (!t || !m) continue;
     for (const [slot, src] of Object.entries(t)) {
       if (!src) continue; const c = src.clone(); c.repeat.set(1 / meters, 1 / meters); c.needsUpdate = true; m[slot] = c;
     }
-    if (t.normalMap) m.normalScale = new THREE.Vector2(0.8, 0.8);
+    const ns = k === 'travertine' ? 0.18 : k.startsWith('concrete') ? 0.5 : 0.8;
+    if (t.normalMap) m.normalScale = new THREE.Vector2(ns, ns);
     if (t.roughnessMap) m.roughness = 1;
+    if (k === 'travertine') { m.color.set('#e9d8bf'); m.roughness = 1; }
     if (k === 'woodDark') m.color.set('#8a6a52');
-    if (k === 'concreteDark') m.color.set('#a09c96');
+    if (k === 'concrete') m.color.set('#cfcac3');
+    if (k === 'concreteDark') m.color.set('#9a958f');
     m.needsUpdate = true;
   }
 }
