@@ -29,7 +29,7 @@ export class Governor {
     this.ratio = Math.min(this.ratio, this.ceiling);
     this.apply();
   }
-  apply() { this.r.setPixelRatio(this.ratio); this.r.setSize(this.w, this.h, false); }
+  apply() { this.r.setPixelRatio(this.ratio); this.r.setSize(this.w, this.h, false); this.onApply?.(this.w, this.h, this.ratio); }
   sample(dt) {
     if (this.cooldown > 0) { this.cooldown--; return; }
     this.ema += (dt - this.ema) * 0.08;

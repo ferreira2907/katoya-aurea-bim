@@ -7,6 +7,7 @@ import { buildTextures } from './textures.js';
 import { buildMaterials } from './materials.js';
 import { buildSky, buildEnvMap, buildLights, buildCity, buildGround, applyAtmosphere } from './environment.js';
 import { buildBuilding, BUILD_WINDOW } from './building.js';
+import { loadAssets, applyTextures } from './assets.js';
 import { buildLobby, buildElevator, buildApartment } from './interiors.js';
 import { sampleCamera, elevatorState } from './camera-path.js';
 import { local, remap, smooth, lerp, at, window01 } from '../core/timeline.js';
@@ -27,10 +28,13 @@ export class World {
 
   async build(onProgress = () => {}) {
     const q = this.quality;
+    const assetsP = q === 'low' || /noassets/.test(location.search) ? Promise.resolve(null) : loadAssets(this.renderer);
     const tex = await buildTextures(q, (f) => onProgress(f * 0.35));
-    const env = buildEnvMap(this.renderer);
+    const A = (this.assets = await assetsP);
+    const env = (A && A.env) || buildEnvMap(this.renderer);
     this.scene.environment = null; // reflexos só onde importa (vidro, mármore)
     const M = (this.M = buildMaterials(tex, env));
+    applyTextures(M, A);
     onProgress(0.4); await yieldFrame();
     this.sky = buildSky(); this.scene.add(this.sky);
     this.lights = buildLights(q); this.scene.add(this.lights.group);
@@ -41,7 +45,7 @@ export class World {
     onProgress(0.7); await yieldFrame();
     this.lobby = buildLobby(M); this.scene.add(this.lobby.group);
     this.cab = buildElevator(M); this.scene.add(this.cab.group);
-    this.apt = buildApartment(M); this.scene.add(this.apt.group);
+    this.apt = buildApartment(M, A); this.scene.add(this.apt.group);
     // 3 luzes pontuais fixas na raiz da cena, reposicionadas por ambiente.
     // A contagem nunca muda (mudar recompila todos os shaders e trava a rolagem).
     this.pool = [0, 1, 2].map(() => { const l = new THREE.PointLight(0xffc690, 0, 12, 2); this.scene.add(l); return l; });
@@ -55,6 +59,7 @@ export class World {
   async warmUp() {
     const r = this.renderer;
     for (const t of Object.values(this.textures)) r.initTexture(t);
+    for (const m of Object.values(this.M)) for (const k of ['map', 'normalMap', 'roughnessMap']) if (m[k]) r.initTexture(m[k]);
     U.uChan.value.fill(1); U.uTech.value = 0.5;
     const vis = [];
     this.scene.traverse((o) => { if (!o.visible) { vis.push(o); o.visible = true; } });
@@ -62,10 +67,11 @@ export class World {
     try { if (r.compileAsync) await r.compileAsync(this.scene, this.camera); } catch (e) { /* segue com a renderização de aquecimento */ }
     // renderiza na própria tela (coberta pelo carregador): compila as variantes reais
     // (tone mapping, espaço de cor, sombras) e não variantes de render target
-    r.shadowMap.needsUpdate = true; r.render(this.scene, this.camera);
+    const draw = () => (this.renderFn ? this.renderFn() : r.render(this.scene, this.camera));
+    r.shadowMap.needsUpdate = true; draw();
     for (const [pos, look] of [[[9, floorBase(VISIT_FLOOR) + 1.6, 4], [0, floorBase(VISIT_FLOOR) + 1, 6]], [[4, 1.7, 4], [11, 1.7, -1]], [[24, -3, 36], [0, -4, 0]]]) {
       this.camera.position.set(...pos); this.camera.lookAt(...look); this.camera.updateMatrixWorld();
-      r.shadowMap.needsUpdate = true; r.render(this.scene, this.camera);
+      r.shadowMap.needsUpdate = true; draw();
     }
     for (const o of vis) o.visible = false;
     this.programsAfterWarmup = r.info.programs.length;

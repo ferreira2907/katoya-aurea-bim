@@ -8,6 +8,7 @@ import { Loop, Governor } from './core/loop.js';
 import { PerfMonitor, memInfo, makeOverlay, runBench } from './core/perf.js';
 import { TOTAL_VH, at } from './core/timeline.js';
 import { World } from './world/index.js';
+import { makePost } from './world/post.js';
 import { Hud } from './ui/hud.js';
 import { splitWords, reveals, plan, map, form, cursor } from './ui/site.js';
 
@@ -42,6 +43,9 @@ const governor = new Governor(renderer, {
 });
 
 const world = new World(renderer, quality);
+const post = qs.has('nopost') ? null : makePost(renderer, world.scene, world.camera, quality);
+if (post) { governor.onApply = (w, h, r) => post.resize(w, h, r); world.renderFn = () => post.render(); }
+const draw = () => (post ? post.render() : renderer.render(world.scene, world.camera));
 const loop = new Loop();
 const monitor = new PerfMonitor();
 let lenis, hud, cineTop = 0, cineLen = 1, vh = innerHeight, glOn = true, dirty = true;
@@ -92,7 +96,7 @@ async function boot() {
     if (inCine) {
       const changed = world.update(p);
       hud.update(p, true);
-      if (changed || dirty) { renderer.render(world.scene, world.camera); dirty = false; governor.sample(dt); }
+      if (changed || dirty) { draw(); dirty = false; governor.sample(dt); }
     }
     monitor.push(dt, performance.now() - c0);
   }, 10);

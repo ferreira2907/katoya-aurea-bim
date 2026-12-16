@@ -83,14 +83,17 @@ export function buildCity(quality) {
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         if (abs(vObjN.y) < 0.5) {
           float along = abs(vObjN.x) > 0.5 ? vWP.z : vWP.x;
-          vec2 cell = vec2(along / 3.2, vWP.y / 3.3);
+          float wv = 2.2 + fract(vSeed * 7.3) * 2.6;               // largura do módulo varia por prédio
+          vec2 cell = vec2(along / wv, vWP.y / 3.2);
           vec2 f = fract(cell);
+          float band = smoothstep(0.0, 0.08, f.y) * smoothstep(0.24, 0.16, f.y); // laje aparente
+          diffuseColor.rgb *= 1.0 - band * 0.25;
           vec2 fw = fwidth(cell);
           float far = smoothstep(0.18, 0.45, max(fw.x, fw.y)); // longe: média do padrão (sem serrilhado)
           vec2 aa = fw * 1.5;
           float win = smoothstep(0.18 - aa.x, 0.18 + aa.x, f.x) * smoothstep(0.86 + aa.x, 0.86 - aa.x, f.x) * smoothstep(0.22 - aa.y, 0.22 + aa.y, f.y) * smoothstep(0.8 + aa.y, 0.8 - aa.y, f.y);
           float r = ch(floor(cell) + vSeed);
-          float lit = step(0.7, r) * win;
+          float lit = step(0.62 + fract(vSeed * 3.1) * 0.25, r) * win;
           win = mix(win, 0.45, far); lit = mix(lit, 0.13, far);
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.12,0.14,0.17), win * 0.75);
           totalEmissiveRadiance += vec3(1.0, 0.66, 0.36) * lit * (0.55 + 0.6 * fract(r * 13.0)) * (1.0 - uTech);
@@ -181,5 +184,5 @@ export function buildGround(tex, quality) {
 
 export function applyAtmosphere(scene, tech) {
   scene.fog.color.copy(DUSK_FOG).lerp(TECH_BG, tech);
-  scene.fog.density = 0.0011 * (1 - tech) + 0.0004 * tech;
+  scene.fog.density = 0.0019 * (1 - tech) + 0.0004 * tech;
 }
