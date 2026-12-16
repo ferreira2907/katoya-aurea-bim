@@ -3,7 +3,7 @@
 Godoi, este é o site modelo ÁUREA (edifício fictício de alto padrão da "Prumo Arquitetura & BIM"). Ele já funciona em 3D e rolagem fluida. O que falta é o visual de **filme**: queremos trocar 5 trechos por vídeos gerados no Runway. O site converte cada vídeo em quadros e toca conforme a rolagem (para frente e para trás), então **cada clipe precisa ser um movimento de câmera contínuo, sem cortes**.
 
 - Código: github.com/ferreira2907/katoya-aurea-bim (privado; peça acesso ao Pedro).
-- Imagens de referência: pasta `public/renders/` do repositório (são prints do próprio site). Use a indicada em cada cena como **imagem inicial (image-to-video)**, para o vídeo bater com o prédio do site.
+- Imagens de referência: pasta `docs/runway-referencias/` ao lado deste arquivo (são prints do próprio site). Use a indicada em cada cena como **imagem inicial (image-to-video)**, para o vídeo bater com o prédio do site.
 
 ## Regras para todos os clipes
 
@@ -28,7 +28,7 @@ Slow aerial drone push-in over an empty urban plot between tree-lined streets an
 ```
 
 ## Cena 1: Fachada (órbita do prédio pronto)
-Imagem inicial: `public/renders/fachada.webp` 
+Imagem inicial: `docs/runway-referencias/fachada-16x9.jpg`
 
 **Prompt:**
 ```
@@ -36,7 +36,7 @@ Photorealistic architectural visualization of a slender 20-story luxury resident
 ```
 
 ## Cena 2: Entrada e lobby
-Imagem inicial: `public/renders/lobby.webp`
+Imagem inicial: `docs/runway-referencias/lobby-16x9.jpg`
 
 **Prompt:**
 ```
@@ -44,7 +44,7 @@ Photorealistic luxury residential lobby, double-height space with a monumental b
 ```
 
 ## Cena 3: Elevador panorâmico subindo
-Imagem inicial: nenhuma (ou `fachada.webp`)
+Imagem inicial: nenhuma (ou `docs/runway-referencias/fachada-16x9.jpg`)
 
 **Prompt:**
 ```
@@ -52,7 +52,7 @@ View from inside a private glass panoramic elevator rising smoothly along the fa
 ```
 
 ## Cena 4: Apartamento (hall → living → jantar → varanda)
-Imagens iniciais: `public/renders/living.webp`  e, num segundo clipe, `public/renders/cozinha.webp`
+Imagens iniciais: `docs/runway-referencias/living-16x9.jpg` e, num segundo clipe, `docs/runway-referencias/cozinha-16x9.jpg`
 
 **Prompt (living):**
 ```
