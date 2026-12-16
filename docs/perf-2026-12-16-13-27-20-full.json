@@ -1,0 +1,122 @@
+{
+  "host": "PEDRO_FERREIRA",
+  "cpu": "11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz",
+  "results": [
+    {
+      "set": "Full HD",
+      "readyMs": 27348,
+      "quality": "medium",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 1.0000000298023224,
+      "renderPx": [
+        1248,
+        702
+      ],
+      "loadMs": 3171,
+      "phases": {
+        "ida_lenta": {
+          "frames": 429,
+          "fps": 56.1,
+          "frameMs": {
+            "avg": 17.83,
+            "p50": 16.7,
+            "p95": 33.1,
+            "p99": 33.7,
+            "max": 83.3
+          },
+          "over33ms": 14,
+          "over50ms": 2,
+          "cpuMs": {
+            "avg": 2.64,
+            "p95": 5.6
+          },
+          "seconds": 7.7,
+          "jsHeapMB": 37.3,
+          "gpuGeometries": 85,
+          "gpuTextures": 29,
+          "drawCalls": 28,
+          "triangles": 80966,
+          "programs": 27
+        },
+        "inversoes": {
+          "frames": 375,
+          "fps": 58.6,
+          "frameMs": {
+            "avg": 17.07,
+            "p50": 16.7,
+            "p95": 17,
+            "p99": 33.4,
+            "max": 33.8
+          },
+          "over33ms": 5,
+          "over50ms": 0,
+          "cpuMs": {
+            "avg": 1.89,
+            "p95": 3.3
+          },
+          "seconds": 6.4,
+          "jsHeapMB": 24.2,
+          "gpuGeometries": 85,
+          "gpuTextures": 29,
+          "drawCalls": 28,
+          "triangles": 65212,
+          "programs": 27
+        },
+        "volta_rapida": {
+          "frames": 173,
+          "fps": 59.3,
+          "frameMs": {
+            "avg": 16.86,
+            "p50": 16.7,
+            "p95": 17,
+            "p99": 33.2,
+            "max": 33.5
+          },
+          "over33ms": 1,
+          "over50ms": 0,
+          "cpuMs": {
+            "avg": 2.02,
+            "p95": 3.5
+          },
+          "seconds": 2.9,
+          "jsHeapMB": 28.8,
+          "gpuGeometries": 85,
+          "gpuTextures": 29,
+          "drawCalls": 27,
+          "triangles": 82820,
+          "programs": 27
+        },
+        "saltos": {
+          "frames": 273,
+          "fps": 60,
+          "frameMs": {
+            "avg": 16.67,
+            "p50": 16.7,
+            "p95": 17,
+            "p99": 17.2,
+            "max": 17.5
+          },
+          "over33ms": 0,
+          "over50ms": 0,
+          "cpuMs": {
+            "avg": 0.13,
+            "p95": 0.2
+          },
+          "seconds": 4.5,
+          "jsHeapMB": 17.5,
+          "gpuGeometries": 85,
+          "gpuTextures": 29,
+          "drawCalls": 56,
+          "triangles": 115732,
+          "programs": 27
+        }
+      },
+      "programsAfterWarmup": 27,
+      "programsNow": 27,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ]
+}
