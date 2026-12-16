@@ -1,6 +1,6 @@
 # ÁUREA: vídeos no Runway para o site
 
-Godoi, este é o site modelo ÁUREA (edifício fictício de alto padrão da "Prumo Arquitetura & BIM"). Ele já funciona em 3D e rolagem fluida. O que falta é o visual de **filme**: queremos trocar 4 trechos por vídeos gerados no Runway. O site converte cada vídeo em quadros e toca conforme a rolagem (para frente e para trás), então **cada clipe precisa ser um movimento de câmera contínuo, sem cortes**.
+Godoi, este é o site modelo ÁUREA (edifício fictício de alto padrão da "Prumo Arquitetura & BIM"). Ele já funciona em 3D e rolagem fluida. O que falta é o visual de **filme**: queremos trocar 5 trechos por vídeos gerados no Runway. O site converte cada vídeo em quadros e toca conforme a rolagem (para frente e para trás), então **cada clipe precisa ser um movimento de câmera contínuo, sem cortes**.
 
 - Código: github.com/ferreira2907/katoya-aurea-bim (privado; peça acesso ao Pedro).
 - Imagens de referência: pasta `public/renders/` do repositório (são prints do próprio site). Use a indicada em cada cena como **imagem inicial (image-to-video)**, para o vídeo bater com o prédio do site.
@@ -18,6 +18,14 @@ Godoi, este é o site modelo ÁUREA (edifício fictício de alto padrão da "Pru
 Cole o texto em inglês do bloco "Prompt" (o modelo entende melhor em inglês).
 
 ---
+
+## Cena 0: Abertura (terreno ao entardecer, 5 s)
+Imagem inicial: nenhuma
+
+**Prompt:**
+```
+Slow aerial drone push-in over an empty urban plot between tree-lined streets and mid-rise buildings in a leafy São Paulo neighborhood at sunset, the camera glides forward and slightly down toward the plot, warm haze over the city skyline. Photorealistic, cinematic 35mm, single continuous shot, no cuts. No people, no cars, no text, no logos.
+```
 
 ## Cena 1: Fachada (órbita do prédio pronto)
 Imagem inicial: `public/renders/fachada.webp` 
@@ -60,6 +68,6 @@ Photorealistic luxury open kitchen with a waterfall white marble island, three b
 
 ## Como mandar de volta
 
-Mande os MP4 (e as versões 9:16, se gerou) para o Pedro, com o nome da cena no arquivo (ex.: `cena1-fachada-16x9.mp4`). Do nosso lado, a gente converte em sequência de quadros WebP e encaixa no site nos trechos certos. Se algum clipe ficar com corte, tremida ou o prédio "mudando de forma" no meio, vale gerar de novo: no site isso aparece quando a pessoa rola para trás.
+Mande os MP4 (e as versões 9:16, se gerou) para o Pedro, com estes nomes: `abertura-16x9.mp4`, `fachada-16x9.mp4`, `lobby-16x9.mp4`, `elevador-16x9.mp4`, `apto-living-16x9.mp4`, `apto-cozinha-16x9.mp4` (e `-9x16` para celular). Do nosso lado, a gente converte em sequência de quadros WebP e encaixa no site nos trechos certos. Se algum clipe ficar com corte, tremida ou o prédio "mudando de forma" no meio, vale gerar de novo: no site isso aparece quando a pessoa rola para trás.
 
-**Ordem de prioridade se os créditos forem poucos:** Cena 1 (fachada), Cena 4 (living), Cena 2 (lobby), Cena 3 (elevador).
+**Ordem de prioridade se os créditos forem poucos:** Cena 1 (fachada), Cena 4 (living), Cena 2 (lobby), Cena 0 (abertura), Cena 3 (elevador).
