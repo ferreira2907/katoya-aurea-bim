@@ -1,10 +1,10 @@
 // Fotografa a experiência em pontos da linha do tempo (Chrome headless).
 // uso: node scripts/shots.mjs <url> <saida> <largura>x<altura> p1,p2,...  [--q=high]
-import { chromium } from '/opt/node-tools/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright-core';
 const [url = 'http://localhost:4180/', out = '/tmp/shots', size = '1280x720', list = '0,0.1,0.2'] = process.argv.slice(2);
 const [w, h] = size.split('x').map(Number);
 const fs = await import('node:fs'); fs.mkdirSync(out, { recursive: true });
-const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' }), args: process.env.GPU ? [] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
 const logs = [];
 page.on('console', (m) => logs.push(m.type() + ': ' + m.text()));

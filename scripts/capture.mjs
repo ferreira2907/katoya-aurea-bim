@@ -1,12 +1,12 @@
 // Captura quadros do próprio modelo 3D: gera renders da galeria e uma sequência de
 // teste para a opção B (sequência de imagens). Saída em WebP via ffmpeg.
 // uso: node scripts/capture.mjs gallery | node scripts/capture.mjs seq <nome> <p0> <p1> <n> <w>x<h>
-import { chromium } from '/opt/node-tools/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright-core';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 const [mode = 'gallery', ...rest] = process.argv.slice(2);
 const URL = process.env.URL || 'http://localhost:4180/';
-const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' }), args: process.env.GPU ? [] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 async function open(w, h) {
   const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
   await page.goto(URL + '?capture&q=high', { waitUntil: 'load' });

@@ -1,12 +1,12 @@
 // Benchmark no Chrome: abre ?bench, espera o relatório e grava JSON + trace.
 // uso: node scripts/bench.mjs <url> <largura>x<altura> <saida.json> [--gpu]
-import { chromium } from '/opt/node-tools/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 const [url = 'http://localhost:4180/', size = '1280x720', out = '/tmp/bench.json'] = process.argv.slice(2);
 const [w, h] = size.split('x').map(Number);
 const gpu = process.argv.includes('--gpu');
 const browser = await chromium.launch({
-  executablePath: process.env.CHROME || '/usr/bin/google-chrome', headless: !gpu,
+  ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' }), headless: !gpu,
   args: gpu ? ['--ignore-gpu-blocklist', '--enable-gpu-rasterization'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-frame-rate-limit'],
 });
 const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
