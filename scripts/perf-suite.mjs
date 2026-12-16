@@ -24,7 +24,7 @@ for (const s of SETS) {
   const ctx = await browser.newContext({ viewport: { width: s.w, height: s.h }, deviceScaleFactor: s.dpr, isMobile: !!s.mobile, hasTouch: !!s.mobile });
   const page = await ctx.newPage();
   const t0 = Date.now();
-  await page.goto(URL + '?bench', { waitUntil: 'load' });
+  await page.goto(URL + '?bench' + (process.env.Q ? '&' + process.env.Q : ''), { waitUntil: 'load' });
   await page.waitForFunction(() => window.__aurea, null, { timeout: 180000 });
   const ready = Date.now() - t0;
   await page.waitForFunction(() => window.__bench, null, { timeout: 900000, polling: 1000 });
