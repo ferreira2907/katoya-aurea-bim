@@ -24,7 +24,8 @@ export class Governor {
   fit(w, h) {
     this.w = w; this.h = h;
     const cap = Math.sqrt(this.maxPixels / (w * h));
-    this.ceiling = Math.max(this.min, Math.min(this.max, cap));
+    this.ceiling = Math.min(this.max, cap); // o teto de pixels vale mesmo abaixo do mínimo (telas 2K/4K)
+    this.floor = Math.min(this.min, this.ceiling);
     this.ratio = Math.min(this.ratio, this.ceiling);
     this.apply();
   }
@@ -32,7 +33,7 @@ export class Governor {
   sample(dt) {
     if (this.cooldown > 0) { this.cooldown--; return; }
     this.ema += (dt - this.ema) * 0.08;
-    if (this.ema > 19.5) { if (++this.bad > 12 && this.ratio > this.min) { this.ratio = Math.max(this.min, this.ratio - 0.12); this.apply(); this.bad = 0; this.cooldown = 40; this.ema = 16.7; } }
+    if (this.ema > 19.5) { if (++this.bad > 12 && this.ratio > this.floor) { this.ratio = Math.max(this.floor, this.ratio - 0.12); this.apply(); this.bad = 0; this.cooldown = 40; this.ema = 16.7; } }
     else this.bad = 0;
     if (this.ema < 12.5) { if (++this.good > 240 && this.ratio < this.ceiling) { this.ratio = Math.min(this.ceiling, this.ratio + 0.1); this.apply(); this.good = 0; this.cooldown = 60; } }
     else this.good = 0;

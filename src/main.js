@@ -38,7 +38,7 @@ renderer.setClearColor(0x16161a);
 const governor = new Governor(renderer, {
   max: Math.min(devicePixelRatio || 1, quality === 'low' ? 1.5 : 2),
   min: quality === 'low' ? 0.55 : 0.65,
-  maxPixels: quality === 'low' ? 1.3e6 : quality === 'medium' ? 1.5e6 : quality === 'ultra' ? 8.3e6 : 3.7e6, // 4K renderiza em ~1440p e o navegador amplia
+  maxPixels: quality === 'low' ? 1.3e6 : quality === 'medium' ? 1.1e6 : quality === 'ultra' ? 8.3e6 : 3.7e6, // 4K renderiza em ~1440p e o navegador amplia
 });
 
 const world = new World(renderer, quality);
