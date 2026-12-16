@@ -1,0 +1,37 @@
+{
+  "brokenImages": [],
+  "overflow": false,
+  "scripts": [
+    "/assets/main-CgdeU2pH.js"
+  ],
+  "state": {
+    "assets": {
+      "apartment": "ready",
+      "cab": "ready",
+      "construction": "ready",
+      "context": "ready",
+      "foundation": "ready",
+      "lobby": "ready"
+    },
+    "camera": [
+      -18.247,
+      48.05,
+      108.121
+    ],
+    "chapter": "fachada",
+    "drawCalls": 279,
+    "exploring": true,
+    "mode": "architecture",
+    "progress": 0.47843,
+    "render": "realtime-3d",
+    "triangles": 818720,
+    "visibleFloors": 20
+  },
+  "viewport": [
+    1280,
+    1235
+  ],
+  "newVersionObserved": true,
+  "checkedAt": "2026-12-16T21:49:42.401Z",
+  "errors": []
+}

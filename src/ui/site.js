@@ -81,6 +81,7 @@ export function plan() {
   list.innerHTML = all.map((x) => `<li data-room="${x.id}"><span>${x.name}</span><span>${fmtArea(x.area)}</span></li>`).join('');
   $('#plan-total').textContent = fmtArea(TOTAL_AREA);
   const title = $('#plan-room'), area = $('#plan-area');
+  let selectedExplicitly = false;
   const select = (id) => {
     const it = all.find((x) => x.id === id);
     $$('[data-room]', host.parentElement.parentElement).forEach((el) => el.classList.toggle('on', el.dataset.room === id));
@@ -88,8 +89,14 @@ export function plan() {
     area.textContent = it ? fmtArea(it.area) : '—';
   };
   for (const el of $$('[data-room]', host.parentElement.parentElement)) {
-    el.addEventListener('pointerenter', () => select(el.dataset.room));
-    el.addEventListener('click', () => select(el.dataset.room));
+    const item = all.find(x => x.id === el.dataset.room);
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', item ? `${item.name}, ${fmtArea(item.area)}` : el.dataset.room);
+    el.addEventListener('pointerenter', () => { if (!selectedExplicitly) select(el.dataset.room); });
+    el.addEventListener('click', () => { selectedExplicitly = true; select(el.dataset.room); });
+    el.addEventListener('focus', () => select(el.dataset.room));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectedExplicitly = true; select(el.dataset.room); } });
   }
   select('living');
 }
@@ -121,10 +128,10 @@ export function form() {
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(f));
-    if (!d.nome || !d.email) { f.querySelector(d.nome ? '[name=email]' : '[name=nome]').focus(); return; }
+    if (!f.reportValidity() || !d.nome || !d.email) { f.querySelector(d.nome ? '[name=email]' : '[name=nome]').focus(); return; }
     const body = `Nome: ${d.nome}\nE-mail: ${d.email}\nWhatsApp: ${d.fone || '-'}\nProjeto: ${d.tipo}\nÁrea: ${d.area || '-'} m²\n\n${d.msg || ''}`;
     $('#form-ok').hidden = false;
-    location.href = `mailto:contato@prumo.example?subject=${encodeURIComponent('Orçamento · ' + d.tipo)}&body=${encodeURIComponent(body)}`;
+    $('#form-ok').textContent = `Prévia do pedido: ${d.tipo}. Esta é uma demonstração; seus dados não foram enviados nem armazenados.`;
   });
 }
 

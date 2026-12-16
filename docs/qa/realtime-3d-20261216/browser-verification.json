@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-12-16T21:45:51.542Z",
+  "desktop": {
+    "brokenImages": [],
+    "overflow": false,
+    "state": {
+      "assets": {
+        "apartment": "ready",
+        "cab": "ready",
+        "construction": "ready",
+        "context": "ready",
+        "foundation": "ready",
+        "lobby": "ready"
+      },
+      "camera": [
+        58.362,
+        47.774,
+        87.521
+      ],
+      "chapter": "construcao",
+      "drawCalls": 121,
+      "exploring": false,
+      "mode": "architecture",
+      "progress": 0.34019,
+      "render": "realtime-3d",
+      "triangles": 239892,
+      "visibleFloors": 8
+    },
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "mobile": {
+    "viewport": [
+      375,
+      812
+    ],
+    "overflow": false,
+    "brokenImages": [],
+    "chapter": "cozinha",
+    "readyAssets": [
+      "foundation",
+      "context",
+      "construction",
+      "lobby",
+      "cab",
+      "apartment"
+    ]
+  },
+  "verified": [
+    "construction-reverse-to-11-floors",
+    "20-floors-completed",
+    "orbit-buttons",
+    "zoom",
+    "mobile-orbit",
+    "architecture-structure-switch",
+    "foundation-lobby-elevator-apartment-navigation",
+    "reduced-motion-toggle",
+    "exploration-interrupts-smooth-navigation-and-stays-open"
+  ],
+  "errors": [],
+  "transitionExploration": {
+    "chapter": "fachada",
+    "progress": 0.48534,
+    "visibleFloors": 20,
+    "mode": "architecture",
+    "render": "realtime-3d",
+    "exploring": true,
+    "camera": [
+      0.683,
+      48.05,
+      109.648
+    ],
+    "drawCalls": 279,
+    "triangles": 818720,
+    "assets": {
+      "foundation": "ready",
+      "context": "ready",
+      "construction": "ready",
+      "lobby": "ready",
+      "cab": "ready",
+      "apartment": "ready"
+    }
+  }
+}

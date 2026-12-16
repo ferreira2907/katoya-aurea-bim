@@ -1,0 +1,32 @@
+[
+  {
+    "path": "public/assets/reconstruction/foundation.glb",
+    "bytes": 3869476,
+    "sha256": "59e12c55251ceae535e20e50f2348c91089c477e6adaa49096fdd2af1c20cd8a"
+  },
+  {
+    "path": "public/assets/reconstruction/aurea-context.glb",
+    "bytes": 4596500,
+    "sha256": "3a3d16f8ee112b7fea97f3b4ba56fa34ea213b162aae75f2a22686c3778fd09c"
+  },
+  {
+    "path": "public/assets/reconstruction/aurea-construction-pbr.glb",
+    "bytes": 12891528,
+    "sha256": "061c45f36459f2054f38ab43a8f90f47059f841c5639fee75a8899b0231e8217"
+  },
+  {
+    "path": "public/assets/reconstruction/aurea-lobby.glb",
+    "bytes": 9576884,
+    "sha256": "e2b605b3d78e12cc386ffd8fef04428ba58e253e8e6e58bdbdcdb885496dd672"
+  },
+  {
+    "path": "public/assets/reconstruction/aurea-cab.glb",
+    "bytes": 1059348,
+    "sha256": "b00901bbf1b547bffa346d36d518fe775cdb20e5f1ac7e5fd3f241b17f3c3b53"
+  },
+  {
+    "path": "public/assets/reconstruction/aurea-interior.glb",
+    "bytes": 10158164,
+    "sha256": "d34a41f4811f8226e3d22a6f10423e899ed89284cc469d6fd9526dcccda2b62f"
+  }
+]

@@ -1,0 +1,201 @@
+{
+  "removedOverlaidComponents": [
+    {
+      "vertices": 32,
+      "xmin": 9.012499809265137,
+      "xmax": 9.036980628967285
+    },
+    {
+      "vertices": 8,
+      "xmin": 9.041000366210938,
+      "xmax": 9.048999786376953
+    },
+    {
+      "vertices": 8,
+      "xmin": 9.041000366210938,
+      "xmax": 9.048999786376953
+    },
+    {
+      "vertices": 8,
+      "xmin": 9.041000366210938,
+      "xmax": 9.048999786376953
+    },
+    {
+      "vertices": 8,
+      "xmin": 9.041000366210938,
+      "xmax": 9.048999786376953
+    },
+    {
+      "vertices": 8,
+      "xmin": 9.041000366210938,
+      "xmax": 9.048999786376953
+    },
+    {
+      "vertices": 8,
+      "xmin": 9.041000366210938,
+      "xmax": 9.048999786376953
+    },
+    {
+      "vertices": 8,
+      "xmin": 9.041000366210938,
+      "xmax": 9.048999786376953
+    }
+  ],
+  "replacement": "10 solid mineral panels with true open joints",
+  "gapMeters": 0.012,
+  "panelDepthMeters": 0.065,
+  "coreFaceX": 9.0,
+  "panelOuterX": 9.08,
+  "minimumClearanceToCoreMeters": 0.015,
+  "levels": 20,
+  "panelsPerLevel": [
+    {
+      "x": [
+        9.015,
+        9.08
+      ],
+      "y": [
+        -8.044,
+        -5.006
+      ],
+      "zRelativeFloor": [
+        0.326,
+        1.814
+      ]
+    },
+    {
+      "x": [
+        9.015,
+        9.08
+      ],
+      "y": [
+        -8.044,
+        -5.006
+      ],
+      "zRelativeFloor": [
+        1.826,
+        3.314
+      ]
+    },
+    {
+      "x": [
+        9.015,
+        9.08
+      ],
+      "y": [
+        -4.994,
+        -1.006
+      ],
+      "zRelativeFloor": [
+        0.326,
+        1.814
+      ]
+    },
+    {
+      "x": [
+        9.015,
+        9.08
+      ],
+      "y": [
+        -4.994,
+        -1.006
+      ],
+      "zRelativeFloor": [
+        1.826,
+        3.314
+      ]
+    },
+    {
+      "x": [
+        9.015,
+        9.08
+      ],
+      "y": [
+        -0.994,
+        2.994
+      ],
+      "zRelativeFloor": [
+        0.326,
+        1.814
+      ]
+    },
+    {
+      "x": [
+        9.015,
+        9.08
+      ],
+      "y": [
+        -0.994,
+        2.994
+      ],
+      "zRelativeFloor": [
+        1.826,
+        3.314
+      ]
+    },
+    {
+      "x": [
+        9.015,
+        9.08
+      ],
+      "y": [
+        3.006,
+        6.994
+      ],
+      "zRelativeFloor": [
+        0.326,
+        1.814
+      ]
+    },
+    {
+      "x": [
+        9.015,
+        9.08
+      ],
+      "y": [
+        3.006,
+        6.994
+      ],
+      "zRelativeFloor": [
+        1.826,
+        3.314
+      ]
+    },
+    {
+      "x": [
+        9.015,
+        9.08
+      ],
+      "y": [
+        7.006,
+        7.944
+      ],
+      "zRelativeFloor": [
+        0.326,
+        1.814
+      ]
+    },
+    {
+      "x": [
+        9.015,
+        9.08
+      ],
+      "y": [
+        7.006,
+        7.944
+      ],
+      "zRelativeFloor": [
+        1.826,
+        3.314
+      ]
+    }
+  ],
+  "unchanged": [
+    "floor count",
+    "building footprint",
+    "front balconies",
+    "left-side windows",
+    "construction categories",
+    "runtime stage thresholds"
+  ]
+}
