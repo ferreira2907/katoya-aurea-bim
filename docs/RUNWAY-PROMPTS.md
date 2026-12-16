@@ -2,7 +2,7 @@
 
 Godoi, este é o site modelo ÁUREA (edifício fictício de alto padrão da "Prumo Arquitetura & BIM"). Ele já funciona em 3D e rolagem fluida. O que falta é o visual de **filme**: queremos trocar 5 trechos por vídeos gerados no Runway. O site converte cada vídeo em quadros e toca conforme a rolagem (para frente e para trás), então **cada clipe precisa ser um movimento de câmera contínuo, sem cortes**.
 
-- Código: github.com/ferreira2907/katoya-aurea-bim (privado; peça acesso ao Pedro).
+- Código: github.com/ferreira2907/katoya-aurea-bim.
 - Imagens de referência: pasta `docs/runway-referencias/` ao lado deste arquivo (são prints do próprio site). Use a indicada em cada cena como **imagem inicial (image-to-video)**, para o vídeo bater com o prédio do site.
 
 ## Regras para todos os clipes
