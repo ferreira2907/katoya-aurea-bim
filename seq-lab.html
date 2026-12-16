@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laboratório · sequência de imagens (opção B/C)</title>
+  <style>
+    html,body{margin:0;background:#16161a;color:#efeae1;font:13px/1.5 system-ui}
+    canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+    #scroller{height:900vh}
+    #info{position:fixed;left:16px;bottom:16px;background:rgba(0,0,0,.6);padding:10px 12px;border-radius:8px;font:11px/1.5 ui-monospace,monospace;white-space:pre}
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="scroller"></div>
+  <pre id="info">carregando…</pre>
+  <script type="module" src="/src/seq/lab.js"></script>
+</body>
+</html>

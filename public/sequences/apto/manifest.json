@@ -1,0 +1,12 @@
+{
+  "count": 120,
+  "fps": 30,
+  "source": "capturado do modelo 3D (teste)",
+  "variants": {
+    "desktop": {
+      "w": 1280,
+      "h": 720,
+      "path": "d/%04d.webp"
+    }
+  }
+}
