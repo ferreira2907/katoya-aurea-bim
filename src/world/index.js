@@ -59,7 +59,8 @@ export class World {
   async warmUp() {
     const r = this.renderer;
     for (const t of Object.values(this.textures)) r.initTexture(t);
-    for (const m of Object.values(this.M)) for (const k of ['map', 'normalMap', 'roughnessMap']) if (m[k]) r.initTexture(m[k]);
+    const seen = new Set();
+    this.scene.traverse((o) => { for (const m of [].concat(o.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap']) if (m[k] && !seen.has(m[k])) { seen.add(m[k]); r.initTexture(m[k]); } });
     U.uChan.value.fill(1); U.uTech.value = 0.5;
     const vis = [];
     this.scene.traverse((o) => { if (!o.visible) { vis.push(o); o.visible = true; } });

@@ -22,13 +22,13 @@ export async function loadAssets(renderer, quality = 'high') {
   const find = (id, re) => { const f = files.find((s) => s.includes(id) && re.test(s)); return f ? url(f) : null; };
   const A = { textures: {}, models: {}, env: null };
   const tl = new THREE.TextureLoader();
-  const tex = (u, srgb) => new Promise((res) => { if (!u) return res(null); tl.load(u, (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; res(t); }, undefined, () => res(null)); });
+  const tex = (u, srgb) => new Promise((res) => { if (!u) return res(null); tl.load(u, (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maps ? 8 : 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace; res(t); }, undefined, () => res(null)); });
   const jobs = [];
   for (const id of ['wood_floor', 'marble_01', 'white_plaster_02', 'granite_tile']) {
     jobs.push(Promise.all([tex(find(id, /diff.*\.(jpg|png|webp)$/i), true), maps ? tex(find(id, /nor_gl.*\.(jpg|png|webp)$/i)) : null, null]).then(([map, normalMap, roughnessMap]) => { if (map) A.textures[id] = { map, normalMap, roughnessMap }; }));
   }
   const gl = new GLTFLoader();
-  for (const id of ['mid_century_lounge_chair', 'modern_coffee_table_01', 'dining_chair_02', 'bar_chair_round_01', 'potted_plant_04']) {
+  for (const id of ['mid_century_lounge_chair', 'modern_coffee_table_01', ...(maps ? ['dining_chair_02'] : []), 'bar_chair_round_01', 'potted_plant_04']) {
     const u = find(id, /\.(gltf|glb)$/i); if (!u) continue;
     jobs.push(gl.loadAsync(u).then((g) => {
       if (SIMPLIFY[id]) { const t0 = performance.now(); g.scene.traverse((m) => { if (m.isMesh) { const geo = mergeVertices(m.geometry); const n = Math.floor(geo.attributes.position.count * SIMPLIFY[id]); m.geometry = new SimplifyModifier().modify(geo, n); } }); console.log('simplify', id, Math.round(performance.now() - t0) + 'ms'); }

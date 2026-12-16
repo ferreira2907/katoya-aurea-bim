@@ -43,7 +43,8 @@ const governor = new Governor(renderer, {
 });
 
 const world = new World(renderer, quality);
-const post = qs.has('nopost') ? null : makePost(renderer, world.scene, world.camera, quality);
+// efeitos de imagem só em GPU dedicada (no Iris Xe custavam metade do quadro); ?post força
+const post = qs.has('nopost') || (quality !== 'high' && quality !== 'ultra' && !qs.has('post')) ? null : makePost(renderer, world.scene, world.camera, quality);
 if (post) { governor.onApply = (w, h, r) => post.resize(w, h, r); world.renderFn = () => post.render(); }
 const draw = () => (post ? post.render() : renderer.render(world.scene, world.camera));
 const loop = new Loop();
