@@ -113,7 +113,7 @@ export class GeoBuilder {
       const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
       const j = 1 + (Math.sin(x * 12.9 + y * 78.2 + z * 37.7 + cx) * 0.5) * jitter;
       this.p.push(cx + x * rx * j, cy + y * ry * j, cz + z * rz * j);
-      this.n.push(nor.getX(i), nor.getY(i), nor.getZ(i));
+      if (opt.smooth) { const l = Math.hypot(x, y, z) || 1; this.n.push(x / l, y / l, z / l); } else this.n.push(nor.getX(i), nor.getY(i), nor.getZ(i));
       this.uv.push(x, y);
       this.a.push(A.start, A.end, A.base ?? cy - ry, A.mode ?? 1); this.c.push(A.chan);
       if (opt.color) (this.col ||= []).push(...opt.color);

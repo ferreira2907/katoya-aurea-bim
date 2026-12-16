@@ -93,10 +93,11 @@ export function buildCity(quality) {
           vec2 aa = fw * 1.5;
           float win = smoothstep(0.18 - aa.x, 0.18 + aa.x, f.x) * smoothstep(0.86 + aa.x, 0.86 - aa.x, f.x) * smoothstep(0.22 - aa.y, 0.22 + aa.y, f.y) * smoothstep(0.8 + aa.y, 0.8 - aa.y, f.y);
           float r = ch(floor(cell) + vSeed);
-          float lit = step(0.62 + fract(vSeed * 3.1) * 0.25, r) * win;
+          float lit = step(0.84 + fract(vSeed * 3.1) * 0.12, r) * win;
           win = mix(win, 0.45, far); lit = mix(lit, 0.13, far);
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.12,0.14,0.17), win * 0.75);
-          totalEmissiveRadiance += vec3(1.0, 0.66, 0.36) * lit * (0.55 + 0.6 * fract(r * 13.0)) * (1.0 - uTech);
+          vec3 gl = mix(vec3(0.10,0.12,0.15), vec3(0.42,0.38,0.40), smoothstep(0.0, 1.0, f.y) * 0.5 + fract(vSeed * 7.3) * 0.25);
+          diffuseColor.rgb = mix(diffuseColor.rgb, gl, win * 0.85);
+          totalEmissiveRadiance += vec3(1.0, 0.66, 0.36) * lit * (0.25 + 0.3 * fract(r * 13.0)) * (1.0 - uTech);
         }`);
   };
   const mesh = new THREE.InstancedMesh(geo, mat, count);

@@ -286,7 +286,10 @@ export function buildBuilding(M, quality) {
     if (k >= 1) {
       const b = balconyFor(k);
       rail.box((b.x0 + b.x1) / 2, y0k + 0.55, b.z1 - 0.02, b.x1 - b.x0, 1.1, 0.03, F(0.3, 0.6));
-      for (let x = b.x0 + 0.5; x < b.x1 - 0.3; x += 0.55) leaf.blob(x + (R() - 0.5) * 0.2, y0k + 0.34, b.z1 - 0.32, 0.38, 0.28 + R() * 0.22, 0.26, F(0.5, 0.95, 1), { color: leafCol(), detail: 0 });
+      if (k === VISIT_FLOOR || k === VISIT_FLOOR + 1) {
+        // andar visitado: folhagem fina (vários tufos pequenos, normais suaves)
+        for (let x = b.x0 + 0.3; x < b.x1 - 0.2; x += 0.16) for (let j = 0; j < 2; j++) leaf.blob(x + (R() - 0.5) * 0.14, y0k + 0.3 + R() * 0.22, b.z1 - 0.32 + (R() - 0.5) * 0.22, 0.12 + R() * 0.08, 0.1 + R() * 0.12, 0.12 + R() * 0.06, F(0.5, 0.95, 1), { color: leafCol(), detail: 2, jitter: 0.5, smooth: true });
+      } else for (let x = b.x0 + 0.5; x < b.x1 - 0.3; x += 0.55) leaf.blob(x + (R() - 0.5) * 0.2, y0k + 0.34, b.z1 - 0.32, 0.38, 0.28 + R() * 0.22, 0.26, F(0.5, 0.95, 1), { color: leafCol(), detail: 0 });
       if (k % 2 === 0) { leaf.blob(b.x0 + 0.8, y0k + 1.4, b.z1 - 0.8, 0.7, 1.1, 0.7, F(0.6, 1), { color: leafCol() }); get('woodDark').cyl(b.x0 + 0.8, y0k, b.z1 - 0.8, 0.45, 0.6, 10, F(0.5, 0.8)); }
       const bAbove = k + 1 <= FLOORS ? balconyFor(k + 1) : null;
       if (bAbove) {
