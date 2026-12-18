@@ -9,7 +9,7 @@
     "preview": "vite preview --host --port 4180",
     "perf": "node scripts/perf-suite.mjs",
     "renders": "node scripts/capture.mjs gallery",
-    "test": "node --test tests/construction-3d.test.mjs tests/journey.test.mjs"
+    "test": "node --test tests/construction-3d.test.mjs tests/journey.test.mjs tests/apartment-plan.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

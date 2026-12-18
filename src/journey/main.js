@@ -11,6 +11,10 @@ import {setupScene,city,plans,material,block} from './environment.js';
 import {plan,map,form} from '../ui/site.js';
 import {ExploreScene} from './explore.js';
 import {updateAureaProgress} from './construction-state.js';
+import {buildMasterSuite} from './master-suite.js';
+import {addNeighborhood} from './neighborhood.js';
+import {MASTER_PATH} from './master-data.js';
+import {ROOMS,PLATE,CORE,BALCONY} from '../data/layout.js';
 
 const $=s=>document.querySelector(s),canvas=$('#experience'),journey=$('#journey'),chapterSelect=$('#journey-chapter');
 const reduceQuery=matchMedia('(prefers-reduced-motion: reduce)');let reduced=reduceQuery.matches,mode='architecture';
@@ -33,7 +37,7 @@ playButton.addEventListener('click',startFilm);
 addEventListener('wheel',stopFilm,{passive:true});addEventListener('touchstart',e=>{if(!e.target.closest('button,select,a'))stopFilm();},{passive:true});
 addEventListener('keydown',e=>{if(!e.target.closest('button,select,input,textarea')&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key))stopFilm();});
 const scenes={},cameras={},models={},stats={draws:0,deltaMax:0,movingSeconds:0,movingFrames:0};
-let blueprint,pipes,apartmentPath,apartmentLook;
+let blueprint,pipes,apartmentPath,apartmentLook,masterPath,masterLook;
 const v=(x,y,z)=>new THREE.Vector3(x,y,z),bl=(x,y,z)=>v(x,z,-y),pos=v(0,0,0),aim=v(0,0,0);
 const loader=new GLTFLoader();const assetStatus={};
 chapterSelect.innerHTML=CHAPTERS.map(s=>`<option value="${s.id}">${s.label}</option>`).join('');
@@ -76,14 +80,15 @@ function updateCab(p){const t=smooth(range(p,.665,.775)),y=6.8+18*3.3*t;
   camera('cab',[0,y+1.6,1.05],[mix(-.5,.35,t),y+1.45,-16],64);
   $('#journey-floor').textContent=t<.015?'T':String(Math.round(t*18)).padStart(2,'0');
 }
-function updateApartment(p){const t=range(p,.78,1);apartmentPath.getPoint(t,pos);apartmentLook.getPoint(t,aim);camera('apartment',pos.toArray(),aim.toArray(),55);}
+function updateMaster(p){const t=smooth(range(p,.91,.995));masterPath.getPoint(t,pos);masterLook.getPoint(t,aim);camera('master',pos.toArray(),aim.toArray(),62);}
+function updateApartment(p){const t=range(p,.78,.91);apartmentPath.getPoint(t,pos);apartmentLook.getPoint(t,aim);camera('apartment',pos.toArray(),aim.toArray(),55);}
 function updateFoundation(p){const t=range(p,.16,.26),d=innerWidth<650?1.6:1;camera('foundation',[mix(36,29,t)*d,mix(24,18,t)*d,mix(43,39,t)*d],[0,-6,0],52);}
-function updateScene(id,p){if(id==='tower')updateTower(p);else if(id==='foundation')updateFoundation(p);else if(id==='lobby')updateLobby(p);else if(id==='cab')updateCab(p);else updateApartment(p);}
+function updateScene(id,p){if(id==='tower')updateTower(p);else if(id==='foundation')updateFoundation(p);else if(id==='lobby')updateLobby(p);else if(id==='cab')updateCab(p);else if(id==='master')updateMaster(p);else updateApartment(p);}
 const targets=[];let compositor,quadCamera,quadMaterial;
 function createCompositor(){for(let i=0;i<2;i++)targets.push(new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,depthBuffer:true}));compositor=new THREE.Scene();quadCamera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);quadMaterial=new THREE.ShaderMaterial({uniforms:{a:{value:targets[0].texture},b:{value:targets[1].texture},blend:{value:0}},vertexShader:'varying vec2 uvv;void main(){uvv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'uniform sampler2D a,b;uniform float blend;varying vec2 uvv;void main(){gl_FragColor=mix(texture2D(a,uvv),texture2D(b,uvv),blend);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}',depthTest:false,depthWrite:false,toneMapped:false});compositor.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),quadMaterial));}
 function isLoaded(scene){return scene==='tower'?assetStatus.construction==='ready':assetStatus[scene==='apartment'?'apartment':scene]==='ready';}
 function draw(p){const c=chapterAt(p),transition=reduced||exploration?.active?null:sceneTransition(p),loaded=isLoaded(c.scene);document.body.classList.toggle('scene-pending',!loaded);$('#scene-wait').hidden=loaded;$('#scene-wait').textContent='Preparando este ambiente…';
-  const fallbackSrc='/cinema/'+({tower:p<.26?'abertura':'fachada',foundation:'abertura',lobby:'lobby',cab:'elevador',apartment:p>.925?'apto-cozinha':'apto-living'}[c.scene])+'/poster.webp';if($('#journey-fallback').getAttribute('src')!==fallbackSrc)$('#journey-fallback').setAttribute('src',fallbackSrc);
+  const fallbackSrc='/cinema/'+({tower:p<.26?'abertura':'fachada',foundation:'abertura',lobby:'lobby',cab:'elevador',apartment:p>.87?'apto-cozinha':'apto-living',master:'apto-living'}[c.scene])+'/poster.webp';if($('#journey-fallback').getAttribute('src')!==fallbackSrc)$('#journey-fallback').setAttribute('src',fallbackSrc);
   if(!loaded)return;
   if(transition&&isLoaded(transition.from)&&isLoaded(transition.to)){
     [transition.from,transition.to].forEach((id,i)=>{updateScene(id,p);renderer.setRenderTarget(targets[i]);renderer.render(scenes[id],cameras[id]);});renderer.setRenderTarget(null);quadMaterial.uniforms.blend.value=transition.alpha;renderer.render(compositor,quadCamera);
@@ -93,7 +98,7 @@ function draw(p){const c=chapterAt(p),transition=reduced||exploration?.active?nu
 function visibleFloorCount(p){if(p<.26)return 0;const t=constructionProgress(p);return Math.max(0,Math.min(20,Math.ceil((t-.18)/.62*20)));}
 let lastChapter='';function updateUI(p){const c=chapterAt(p);exploration?.setScene(c.scene,p,isLoaded(c.scene));const inTour=scrollY<journeyLength+innerHeight*.8;document.body.classList.toggle('outside-tour',!inTour);$('#journey-progress').style.transform=`scaleX(${p})`;$('#journey-count').hidden=!['construcao','elevador'].includes(c.id);$('#journey-disciplines').hidden=!['construcao','fachada'].includes(c.id);playButton.hidden=!['terreno','construcao','fachada'].includes(c.id)||assetStatus.construction!=='ready';
   if(c.id==='construcao'){$('#journey-floor').textContent=String(visibleFloorCount(p)).padStart(2,'0');$('#floor-caption').textContent='de 20 pavimentos';}else $('#floor-caption').textContent='pavimento';
-  if(lastChapter!==c.id){lastChapter=c.id;document.body.dataset.chapter=c.id;$('#journey-eyebrow').textContent=c.label;$('#journey-title').textContent=c.title;$('#journey-copy').textContent=c.copy;$('#journey-label').textContent=c.label;chapterSelect.value=c.id;$('#journey-next').textContent=c.id==='cozinha'?'Conhecer o projeto':'Próxima etapa';}
+  if(lastChapter!==c.id){lastChapter=c.id;document.body.dataset.chapter=c.id;$('#journey-eyebrow').textContent=c.label;$('#journey-title').textContent=c.title;$('#journey-copy').textContent=c.copy;$('#journey-label').textContent=c.label;chapterSelect.value=c.id;$('#journey-next').textContent=c.id===CHAPTERS.at(-1).id?'Conhecer o projeto':'Próxima etapa';updatePlanMarker(c);}
 }
 function tick(t){frame=0;if(!running)return;const dt=last?Math.min((t-last)/1000,.1):1/60;last=t;
   if(playing){const duration=18000;target=Math.min(.46,playFrom+(t-playStart)/duration*.2);scrollTo({top:target*journeyLength,behavior:'instant'});current=target;dirty=true;if(target>=.46)stopFilm();}
@@ -105,8 +110,8 @@ async function start(){
  try{
   renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',alpha:false});renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.setClearColor('#c8c4b6');renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
   const hdr=await new HDRLoader().loadAsync('/assets/ph/hdri/venice_sunset.hdr').catch(()=>null);if(hdr){hdr.mapping=THREE.EquirectangularReflectionMapping;const pm=new THREE.PMREMGenerator(renderer);env=pm.fromEquirectangular(hdr).texture;pm.dispose();}
-  for(const id of ['tower','foundation','lobby','cab','apartment']){scenes[id]=setupScene(env,{outside:id==='tower'||id==='cab',skyTexture:hdr});if(hdr&&(id==='lobby'||id==='apartment')){scenes[id].background=hdr;scenes[id].backgroundBlurriness=.1;scenes[id].backgroundIntensity=.6;}cameras[id]=new THREE.PerspectiveCamera(55,1,id==='tower'?1:id==='foundation'?.3:.07,1300);}
-  city(scenes.tower);city(scenes.cab,{far:true});scenes.foundation.background=new THREE.Color('#41483f');
+  for(const id of ['tower','foundation','lobby','cab','apartment','master']){scenes[id]=setupScene(env,{outside:id==='tower'||id==='cab',skyTexture:hdr});if(hdr&&(id==='lobby'||id==='apartment'||id==='master')){scenes[id].background=hdr;scenes[id].backgroundBlurriness=.1;scenes[id].backgroundIntensity=.6;}cameras[id]=new THREE.PerspectiveCamera(55,1,id==='tower'?1:id==='foundation'?.3:.07,1300);}
+  const cityGroups=[city(scenes.tower),city(scenes.cab,{far:true})];scenes.foundation.background=new THREE.Color('#41483f');
   blueprint=plans(scenes.tower);
   pipes=new THREE.Group();for(const [i,color]of ['#5e8ea0','#bd9b56','#768d75'].entries()){const m=material(color,.45,.3);block(pipes,m,-2+i*1.8,36,-2,.18,72,.18);for(let k=0;k<20;k++)block(pipes,m,0,6.8+k*3.3+.3+i*.12,-2,15,.1,.1);}scenes.tower.add(pipes);
   apartmentPath=new THREE.CatmullRomCurve3([[-2.65,-.6,1.55],[-2.8,.4,1.55],[-2.6,6,1.55],[-2.65,10.4,1.55],[-2.6,12.5,1.55]].map(x=>bl(...x)),false,'centripetal');apartmentLook=new THREE.CatmullRomCurve3([[.15,10.8,1.37],[1,5.2,1.3],[.5,14.8,1.25],[1.5,16.6,1.4],[1.7,16.8,1.35]].map(x=>bl(...x)),false,'centripetal');
@@ -116,8 +121,11 @@ async function start(){
     target=current;
     scrollTo({top:current*journeyLength,behavior:'instant'});
   });
+  masterPath=new THREE.CatmullRomCurve3(MASTER_PATH.positions.map(x=>v(...x)),false,'centripetal');masterLook=new THREE.CatmullRomCurve3(MASTER_PATH.looks.map(x=>v(...x)),false,'centripetal');
+  assetStatus.master='loading';try{buildMasterSuite(scenes.master);assetStatus.master='ready';}catch(e){assetStatus.master='failed';console.error('AUREA_ASSET_ERROR','master',e);}
   createCompositor();measure();ready=true;frame=requestAnimationFrame(tick);
   const jobs=[
+   (assetStatus.neighborhood='loading',addNeighborhood(loader,cityGroups,{mobile:innerWidth<650}).then(n=>{assetStatus.neighborhood='ready';console.log('AUREA_NEIGHBORHOOD',JSON.stringify(n));dirty=true;}).catch(e=>{assetStatus.neighborhood='failed';console.error('AUREA_ASSET_ERROR','neighborhood',e);})),
    loadModel('foundation','foundation.glb').then(o=>{if(o)scenes.foundation.add(o);dirty=true;}),
    loadModel('context','aurea-context.glb').then(o=>{if(o){scenes.tower.add(o);scenes.cab.add(o.clone(true));}dirty=true;}),
    loadModel('construction','aurea-construction-pbr.glb').then(o=>{if(o){construction=o;scenes.tower.add(o);o.traverse(n=>{if(!n.isMesh)return;n.castShadow=!/glass/i.test(n.userData.phase||'');n.receiveShadow=true;});}dirty=true;}),
@@ -130,5 +138,13 @@ async function start(){
  }catch(e){console.error('AUREA_COMPLETE_ERROR',e);$('#journey-loading').hidden=true;document.body.classList.add('scene-pending');$('#scene-wait').hidden=false;$('#scene-wait').textContent='O passeio 3D não abriu neste navegador. A galeria e a apresentação continuam disponíveis abaixo.';}
 }
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;document.body.classList.add('scene-pending');$('#scene-wait').hidden=false;$('#scene-wait').textContent='A exibição 3D foi interrompida. Recarregue para continuar.';});
+// Planta-guia: mostra em que ambiente do andar o visitante está.
+const planMap=$('#journey-plan');
+if(planMap){const r=v=>+v.toFixed(2);let s=`<svg viewBox="${PLATE.x0-.4} ${PLATE.z0-.4} ${PLATE.x1-PLATE.x0+.8} ${BALCONY.z1-PLATE.z0+.8}" aria-hidden="true">`;
+ s+=`<rect class="mm-bal" x="${BALCONY.x0}" y="${BALCONY.z0}" width="${BALCONY.x1-BALCONY.x0}" height="${BALCONY.z1-BALCONY.z0}"/>`;
+ for(const room of ROOMS)for(const [a,b,c,d] of room.rects)s+=`<rect class="mm-room" data-mm="${room.id}" x="${r(a)}" y="${r(b)}" width="${r(c-a)}" height="${r(d-b)}"/>`;
+ s+=`<rect class="mm-core" x="${CORE.x0}" y="${CORE.z0}" width="${CORE.x1-CORE.x0}" height="${CORE.z1-CORE.z0}"/></svg><span id="journey-plan-label"></span>`;planMap.innerHTML=s;}
+function updatePlanMarker(c){if(!planMap)return;planMap.hidden=!c.room;if(!c.room)return;const ids=c.room==='master'?['master','closet','banho']:[c.room];
+ planMap.querySelectorAll('[data-mm]').forEach(e=>e.classList.toggle('on',ids.includes(e.dataset.mm)));$('#journey-plan-label').textContent='Você está em: '+c.label;}
 plan();map();form();const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(n=>n.textContent=n.dataset.count);observer.unobserve(e.target);}}),{threshold:.05});document.querySelectorAll('.reveal,.split').forEach(e=>observer.observe(e));
 document.querySelectorAll('[data-count]').forEach(n=>n.textContent=n.dataset.count);start();

@@ -1,6 +1,6 @@
 // Conteúdo institucional: revelações, contadores, planta interativa (gerada
 // de data/layout.js), mapa estilizado, formulário e cursor.
-import { ROOMS, WALLS, PLATE, COLUMNS, BALCONY, CORE, ELEVATOR, roomArea, fmtArea, TOTAL_AREA } from '../data/layout.js';
+import { ROOMS, WALLS, PLATE, COLUMNS, BALCONY, CORE, roomArea, fmtArea, TOTAL_AREA, BALCONY_AREA } from '../data/layout.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -53,17 +53,16 @@ export function reveals(loop) {
   }, 50);
 }
 
-const SHORT = { jantar: 'Jantar', cozinha: 'Cozinha', office: 'Office', master: 'Suíte master', suite2: 'Suíte 2', suite3: 'Suíte 3', suite4: 'Suíte 4', corredor: 'Circulação', estar: 'Estar íntimo' };
+const SHORT = { jantar: 'Jantar', cozinha: 'Cozinha', office: 'Office', master: 'Suíte master', closet: 'Closet', banho: 'Banho', hall: 'Hall', suite2: 'Suíte 2', suite3: 'Suíte 3', suite4: 'Suíte 4', corredor: 'Circulação', estar: 'Estar íntimo' };
 export function plan() {
   const host = $('#plan'); if (!host) return;
   const pad = 1.4;
-  const x0 = PLATE.x0 - pad, z0 = PLATE.z0 - pad, w = PLATE.x1 - PLATE.x0 + pad * 2 + 2.6, h = BALCONY.z1 - PLATE.z0 + pad * 2;
+  const x0 = PLATE.x0 - pad, z0 = PLATE.z0 - pad, w = PLATE.x1 - PLATE.x0 + pad * 2, h = BALCONY.z1 - PLATE.z0 + pad * 2;
   const r = (v) => +v.toFixed(3);
   let s = `<svg viewBox="${r(x0)} ${r(z0)} ${r(w)} ${r(h)}" role="img" aria-label="Planta do pavimento-tipo do ÁUREA">`;
   s += `<rect class="bal" x="${BALCONY.x0}" y="${BALCONY.z0}" width="${BALCONY.x1 - BALCONY.x0}" height="${BALCONY.z1 - BALCONY.z0}" data-room="varanda"/>`;
   for (const room of ROOMS) for (const [a, b, c, d] of room.rects) s += `<rect class="room" data-room="${room.id}" x="${a}" y="${b}" width="${c - a}" height="${d - b}"/>`;
   s += `<rect class="ext" x="${PLATE.x0}" y="${PLATE.z0}" width="${PLATE.x1 - PLATE.x0}" height="${PLATE.z1 - PLATE.z0}"/>`;
-  s += `<rect class="ext" x="${ELEVATOR.x0}" y="${ELEVATOR.z0}" width="${ELEVATOR.x1 - ELEVATOR.x0}" height="${ELEVATOR.z1 - ELEVATOR.z0}"/>`;
   s += `<rect class="col" x="${CORE.x0}" y="${CORE.z0}" width="${CORE.x1 - CORE.x0}" height="${CORE.z1 - CORE.z0}" opacity=".18"/>`;
   for (const [a, b, c, d] of WALLS) s += `<line class="wall" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
   s += `<line class="glass" x1="${PLATE.x0 + 0.1}" y1="${PLATE.z1 - 0.12}" x2="${PLATE.x1 - 0.1}" y2="${PLATE.z1 - 0.12}"/>`;
@@ -73,13 +72,14 @@ export function plan() {
     s += `<text class="lbl" x="${r((a + c) / 2)}" y="${r((b + d) / 2)}" text-anchor="middle">${SHORT[room.id] || room.name}</text>`;
   }
   s += `<text class="lbl" x="${(BALCONY.x0 + BALCONY.x1) / 2}" y="${(BALCONY.z0 + BALCONY.z1) / 2 + 0.15}" text-anchor="middle">Varanda</text>`;
-  s += `<text class="lbl" x="${PLATE.x1 + 1.3}" y="${ELEVATOR.z1 + 1}" text-anchor="middle">Elev.</text>`;
+  s += `<text class="lbl" x="${(CORE.x0 + CORE.x1) / 2}" y="${(CORE.z0 + CORE.z1) / 2 + 0.15}" text-anchor="middle">Elev.</text>`;
   s += '</svg>';
   host.innerHTML = s;
   const list = $('#plan-list');
-  const all = [...ROOMS.map((x) => ({ id: x.id, name: x.name, area: roomArea(x) })), { id: 'varanda', name: 'Varanda gourmet', area: (BALCONY.x1 - BALCONY.x0) * (BALCONY.z1 - BALCONY.z0) }];
+  const all = [...ROOMS.map((x) => ({ id: x.id, name: x.name, area: roomArea(x) })), { id: 'varanda', name: 'Varanda gourmet', area: BALCONY_AREA }];
   list.innerHTML = all.map((x) => `<li data-room="${x.id}"><span>${x.name}</span><span>${fmtArea(x.area)}</span></li>`).join('');
   $('#plan-total').textContent = fmtArea(TOTAL_AREA);
+  if ($('#plan-balcony')) $('#plan-balcony').textContent = fmtArea(BALCONY_AREA);
   const title = $('#plan-room'), area = $('#plan-area');
   let selectedExplicitly = false;
   const select = (id) => {
