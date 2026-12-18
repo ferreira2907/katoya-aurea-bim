@@ -12,6 +12,7 @@ import {plan,map,form} from '../ui/site.js';
 import {ExploreScene} from './explore.js';
 import {updateAureaProgress} from './construction-state.js';
 import {buildMasterSuite} from './master-suite.js';
+import {addNeighborhood} from './neighborhood.js';
 import {MASTER_PATH} from './master-data.js';
 import {ROOMS,PLATE,CORE,BALCONY} from '../data/layout.js';
 
@@ -110,7 +111,7 @@ async function start(){
   renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',alpha:false});renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.setClearColor('#c8c4b6');renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
   const hdr=await new HDRLoader().loadAsync('/assets/ph/hdri/venice_sunset.hdr').catch(()=>null);if(hdr){hdr.mapping=THREE.EquirectangularReflectionMapping;const pm=new THREE.PMREMGenerator(renderer);env=pm.fromEquirectangular(hdr).texture;pm.dispose();}
   for(const id of ['tower','foundation','lobby','cab','apartment','master']){scenes[id]=setupScene(env,{outside:id==='tower'||id==='cab',skyTexture:hdr});if(hdr&&(id==='lobby'||id==='apartment'||id==='master')){scenes[id].background=hdr;scenes[id].backgroundBlurriness=.1;scenes[id].backgroundIntensity=.6;}cameras[id]=new THREE.PerspectiveCamera(55,1,id==='tower'?1:id==='foundation'?.3:.07,1300);}
-  city(scenes.tower);city(scenes.cab,{far:true});scenes.foundation.background=new THREE.Color('#41483f');
+  const cityGroups=[city(scenes.tower),city(scenes.cab,{far:true})];scenes.foundation.background=new THREE.Color('#41483f');
   blueprint=plans(scenes.tower);
   pipes=new THREE.Group();for(const [i,color]of ['#5e8ea0','#bd9b56','#768d75'].entries()){const m=material(color,.45,.3);block(pipes,m,-2+i*1.8,36,-2,.18,72,.18);for(let k=0;k<20;k++)block(pipes,m,0,6.8+k*3.3+.3+i*.12,-2,15,.1,.1);}scenes.tower.add(pipes);
   apartmentPath=new THREE.CatmullRomCurve3([[-2.65,-.6,1.55],[-2.8,.4,1.55],[-2.6,6,1.55],[-2.65,10.4,1.55],[-2.6,12.5,1.55]].map(x=>bl(...x)),false,'centripetal');apartmentLook=new THREE.CatmullRomCurve3([[.15,10.8,1.37],[1,5.2,1.3],[.5,14.8,1.25],[1.5,16.6,1.4],[1.7,16.8,1.35]].map(x=>bl(...x)),false,'centripetal');
@@ -124,6 +125,7 @@ async function start(){
   assetStatus.master='loading';try{buildMasterSuite(scenes.master);assetStatus.master='ready';}catch(e){assetStatus.master='failed';console.error('AUREA_ASSET_ERROR','master',e);}
   createCompositor();measure();ready=true;frame=requestAnimationFrame(tick);
   const jobs=[
+   (assetStatus.neighborhood='loading',addNeighborhood(loader,cityGroups,{mobile:innerWidth<650}).then(n=>{assetStatus.neighborhood='ready';console.log('AUREA_NEIGHBORHOOD',JSON.stringify(n));dirty=true;}).catch(e=>{assetStatus.neighborhood='failed';console.error('AUREA_ASSET_ERROR','neighborhood',e);})),
    loadModel('foundation','foundation.glb').then(o=>{if(o)scenes.foundation.add(o);dirty=true;}),
    loadModel('context','aurea-context.glb').then(o=>{if(o){scenes.tower.add(o);scenes.cab.add(o.clone(true));}dirty=true;}),
    loadModel('construction','aurea-construction-pbr.glb').then(o=>{if(o){construction=o;scenes.tower.add(o);o.traverse(n=>{if(!n.isMesh)return;n.castShadow=!/glass/i.test(n.userData.phase||'');n.receiveShadow=true;});}dirty=true;}),

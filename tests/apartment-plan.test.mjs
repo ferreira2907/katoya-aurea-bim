@@ -29,3 +29,14 @@ test('Master suite camera never crosses walls or furniture',()=>{
  const curve=new THREE.CatmullRomCurve3(MASTER_PATH.positions.map(p=>new THREE.Vector3(...p)),false,'centripetal'),v=new THREE.Vector3();
  for(let i=0;i<=400;i++){curve.getPoint(i/400,v);assert.ok(walkable(v.x,v.z),`wall at ${v.x.toFixed(2)},${v.z.toFixed(2)}`);assert.ok(clearOfFurniture(v.x,v.z),`furniture at ${v.x.toFixed(2)},${v.z.toFixed(2)}`);assert.ok(v.y>1.4&&v.y<1.8);}
 });
+
+import {streetSlots,ROADS,STREET} from '../src/journey/neighborhood.js';
+test('Street trees and furniture stand on sidewalks, never on the road or at crossings',()=>{
+ for(const opts of [{spacing:22,offset:STREET.treeOffset,phase:4},{spacing:44,offset:STREET.furnitureOffset,phase:15}]){
+  const slots=streetSlots(opts);assert.ok(slots.length>8);
+  for(const {x,z} of slots)for(const r of ROADS){
+   const onX=Math.abs(x-r)<=STREET.half&&Math.abs(z)<200,onZ=Math.abs(z-r)<=STREET.half&&Math.abs(x)<200;
+   assert.ok(!onX&&!onZ,`on road at ${x},${z}`);
+  }
+ }
+});
