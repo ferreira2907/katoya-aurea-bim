@@ -1,0 +1,441 @@
+{
+  "file": "aurea-construction-pbr.glb",
+  "bytes": 12891528,
+  "sha256": "061c45f36459f2054f38ab43a8f90f47059f841c5639fee75a8899b0231e8217",
+  "nodes": 173,
+  "meshes": 28,
+  "materials": 26,
+  "textures": 74,
+  "allStageTris": 342036,
+  "uniqueTris": 37302,
+  "floorMeshSharing": {
+    "beams": {
+      "nodeCount": 20,
+      "sharedMeshIndices": [
+        16
+      ]
+    },
+    "columns": {
+      "nodeCount": 20,
+      "sharedMeshIndices": [
+        17
+      ]
+    },
+    "finish": {
+      "nodeCount": 20,
+      "sharedMeshIndices": [
+        18
+      ]
+    },
+    "glass": {
+      "nodeCount": 20,
+      "sharedMeshIndices": [
+        19
+      ]
+    },
+    "greenery": {
+      "nodeCount": 20,
+      "sharedMeshIndices": [
+        20
+      ]
+    },
+    "slab": {
+      "nodeCount": 20,
+      "sharedMeshIndices": [
+        21
+      ]
+    }
+  },
+  "materialChannels": [
+    {
+      "name": "PBR_WORKING_00",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_WORKINGPERSON_00",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_BACKFILL_00",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_BASE_finish",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": true,
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 1.5
+        }
+      }
+    },
+    {
+      "name": "GLASS_vista",
+      "baseColor": false,
+      "metalRough": false,
+      "normal": false,
+      "occlusion": false,
+      "emission": false,
+      "extensions": {
+        "KHR_materials_transmission": {
+          "transmissionFactor": 0.7400000095367432
+        },
+        "KHR_materials_ior": {
+          "ior": 1.4500000476837158
+        }
+      }
+    },
+    {
+      "name": "PBR_BASE_greenery",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_BASE_structure",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_CRANE_00",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "Aco das escoras",
+      "baseColor": false,
+      "metalRough": false,
+      "normal": false,
+      "occlusion": false,
+      "emission": false
+    },
+    {
+      "name": "PBR_Carga_de_formas",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_CRANE_01",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_Moitao",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_CRANE_MAST_00",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_FINALPAVING_00",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_FOUNDATION_00",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_FLOOR_beams",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_FLOOR_columns",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_FLOOR_finish.001",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": true,
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 1.5
+        }
+      }
+    },
+    {
+      "name": "PBR_FLOOR_greenery",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_FLOOR_slab",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_PIT_00",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_Radier_estrutural",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_ROOF_finish",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_ROOF_greenery",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_ROOF_structure",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    },
+    {
+      "name": "PBR_SITE_00",
+      "baseColor": true,
+      "metalRough": true,
+      "normal": true,
+      "occlusion": true,
+      "emission": false
+    }
+  ],
+  "extensions": [
+    "KHR_materials_transmission",
+    "KHR_materials_emissive_strength",
+    "KHR_materials_ior"
+  ],
+  "stages": [
+    {
+      "p": 0,
+      "progress": 0,
+      "structureFloors": 0,
+      "finishedFloors": 0,
+      "craneHeight": 24,
+      "phase": "foundation",
+      "visibleNodes": 19,
+      "geometryTriangles": 7392,
+      "slabs": 0,
+      "finishes": 0
+    },
+    {
+      "p": 0.055,
+      "progress": 0.055,
+      "structureFloors": 0,
+      "finishedFloors": 0,
+      "craneHeight": 24,
+      "phase": "foundation",
+      "visibleNodes": 20,
+      "geometryTriangles": 8616,
+      "slabs": 0,
+      "finishes": 0
+    },
+    {
+      "p": 0.14,
+      "progress": 0.14,
+      "structureFloors": 0,
+      "finishedFloors": 0,
+      "craneHeight": 24,
+      "phase": "foundation",
+      "visibleNodes": 21,
+      "geometryTriangles": 8628,
+      "slabs": 0,
+      "finishes": 0
+    },
+    {
+      "p": 0.18,
+      "progress": 0.18,
+      "structureFloors": 1,
+      "finishedFloors": 0,
+      "craneHeight": 24,
+      "phase": "structure",
+      "visibleNodes": 25,
+      "geometryTriangles": 11144,
+      "slabs": 1,
+      "finishes": 0
+    },
+    {
+      "p": 0.5,
+      "progress": 0.5,
+      "structureFloors": 11,
+      "finishedFloors": 5,
+      "craneHeight": 51,
+      "phase": "structure",
+      "visibleNodes": 76,
+      "geometryTriangles": 94594,
+      "slabs": 11,
+      "finishes": 5
+    },
+    {
+      "p": 0.8,
+      "progress": 0.8,
+      "structureFloors": 20,
+      "finishedFloors": 15,
+      "craneHeight": 81,
+      "phase": "finishing",
+      "visibleNodes": 134,
+      "geometryTriangles": 236046,
+      "slabs": 20,
+      "finishes": 15
+    },
+    {
+      "p": 0.85,
+      "progress": 0.85,
+      "structureFloors": 20,
+      "finishedFloors": 16,
+      "craneHeight": 81,
+      "phase": "finishing",
+      "visibleNodes": 135,
+      "geometryTriangles": 247352,
+      "slabs": 20,
+      "finishes": 16
+    },
+    {
+      "p": 0.95,
+      "progress": 0.95,
+      "structureFloors": 20,
+      "finishedFloors": 20,
+      "craneHeight": 81,
+      "phase": "finishing",
+      "visibleNodes": 158,
+      "geometryTriangles": 326196,
+      "slabs": 20,
+      "finishes": 20
+    },
+    {
+      "p": 0.96,
+      "progress": 0.96,
+      "structureFloors": 20,
+      "finishedFloors": 20,
+      "craneHeight": 81,
+      "phase": "complete",
+      "visibleNodes": 164,
+      "geometryTriangles": 335940,
+      "slabs": 20,
+      "finishes": 20
+    },
+    {
+      "p": 0.97,
+      "progress": 0.97,
+      "structureFloors": 20,
+      "finishedFloors": 20,
+      "craneHeight": 81,
+      "phase": "complete",
+      "visibleNodes": 133,
+      "geometryTriangles": 327340,
+      "slabs": 20,
+      "finishes": 20
+    },
+    {
+      "p": 1,
+      "progress": 1,
+      "structureFloors": 20,
+      "finishedFloors": 20,
+      "craneHeight": 81,
+      "phase": "complete",
+      "visibleNodes": 133,
+      "geometryTriangles": 327340,
+      "slabs": 20,
+      "finishes": 20
+    },
+    {
+      "p": 0,
+      "progress": 0,
+      "structureFloors": 0,
+      "finishedFloors": 0,
+      "craneHeight": 24,
+      "phase": "foundation",
+      "visibleNodes": 19,
+      "geometryTriangles": 7392,
+      "slabs": 0,
+      "finishes": 0
+    },
+    {
+      "p": 1,
+      "progress": 1,
+      "structureFloors": 20,
+      "finishedFloors": 20,
+      "craneHeight": 81,
+      "phase": "complete",
+      "visibleNodes": 133,
+      "geometryTriangles": 327340,
+      "slabs": 20,
+      "finishes": 20
+    }
+  ],
+  "verifiedAt": "2026-12-16T21:41:30.040Z"
+}

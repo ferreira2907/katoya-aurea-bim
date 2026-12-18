@@ -1,116 +1,22 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>ÁUREA · Residências privativas nos Jardins — Prumo Arquitetura & BIM</title>
-  <meta name="description" content="Veja o ÁUREA nascer do terreno, andar por andar, e visite o apartamento do 18º. Projeto demonstrativo de arquitetura, engenharia BIM e Revit." />
-  <meta name="theme-color" content="#16161a" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-</head>
-<body class="is-loading">
-  <!-- carregamento -->
-  <div id="loader" aria-hidden="true">
-    <div class="ld-word"><span>ÁUREA</span><span class="ld-fill" style="--p:0">ÁUREA</span></div>
-    <p class="ld-sub">Preparando o modelo BIM <em>· <b id="ld-pct">0</b>%</em></p>
-  </div>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171c18"><title>Áurea · Do terreno ao seu lugar</title><meta name="description" content="Veja os vinte pavimentos do Áurea surgirem pela rolagem e visite o lobby, o elevador e os interiores em 3D. Estudo arquitetônico demonstrativo."><link rel="icon" href="/favicon.svg"></head>
+<body class="scene-pending">
+<canvas id="experience" aria-label="Passeio tridimensional do terreno ao apartamento"></canvas>
 
-  <canvas id="gl" aria-label="Experiência 3D do edifício ÁUREA"></canvas>
-
-  <header id="top">
-    <a href="#cine" class="brand" data-cursor>ÁUREA <i>por Prumo</i></a>
-    <nav aria-label="Seções">
-      <a href="#manifesto" data-cursor>Escritório</a>
-      <a href="#bim" data-cursor>BIM & Revit</a>
-      <a href="#galeria" data-cursor>Galeria</a>
-      <a href="#plantas" data-cursor>Plantas</a>
-      <a href="#local" data-cursor>Localização</a>
-    </nav>
-    <a href="#orcamento" class="pill" data-cursor>Solicitar orçamento</a>
-  </header>
-
-  <!-- camada de textos da experiência -->
-  <div id="hud">
-    <div id="title" style="--o:1">
-      <h1 class="t-word" aria-label="ÁUREA"><span>Á</span><span>U</span><span>R</span><span>E</span><span>A</span></h1>
-      <p class="t-sub">Residências privativas <em>nos Jardins,</em> São Paulo</p>
-    </div>
-    <p id="hint" style="--o:1">Role para construir <span>↓</span></p>
-
-    <section class="cap" data-scene="bim" data-a="0.12" data-b="0.95">
-      <h2>Do traço, <em>a forma.</em></h2>
-      <p>Antes do concreto existe o modelo. Eixos, cotas e paredes nascem no Revit e viram um edifício inteiro em BIM, coordenado entre todas as disciplinas.</p>
-    </section>
-
-    <section class="cap" data-scene="garagem" data-a="0.06" data-b="0.94">
-      <h2>Abaixo do chão, <em>a base.</em></h2>
-      <ul id="garage-list" class="ticks">
-        <li data-at="0.06">Contenção em parede diafragma</li>
-        <li data-at="0.16">Estacas hélice contínua, 22 m</li>
-        <li data-at="0.3">Escavação de 7,6 m</li>
-        <li data-at="0.48">Blocos, radier e pilares</li>
-        <li data-at="0.62">2 subsolos · rampas</li>
-        <li data-at="0.76">80 vagas · 4 por apartamento</li>
-        <li data-at="0.86">Hidráulica e elétrica</li>
-      </ul>
-    </section>
-
-    <section class="cap cap-right" data-scene="construcao" data-a="0.03" data-b="0.97">
-      <h2>Andar por andar, <em>o prédio nasce.</em></h2>
-      <div class="floors"><b id="floors-n">00</b><span>/ 20<br />pavimentos</span></div>
-      <ol id="disc">
-        <li data-a="0.0" data-b="0.16"><i style="--c:#efe6d2"></i>Arquitetura</li>
-        <li data-a="0.16" data-b="0.34"><i style="--c:#e3b57f"></i>Estrutura</li>
-        <li data-a="0.34" data-b="0.5"><i style="--c:#4d9aff"></i>Hidráulica</li>
-        <li data-a="0.5" data-b="0.62"><i style="--c:#ffcc40"></i>Elétrica</li>
-        <li data-a="0.62" data-b="0.74"><i style="--c:#73ead8"></i>Climatização</li>
-        <li data-a="0.74" data-b="0.88"><i style="--c:#ff7a5c"></i>Compatibilização</li>
-        <li data-a="0.88" data-b="1.01"><i style="--c:#d8b77a"></i>Do modelo à realidade</li>
-      </ol>
-    </section>
-    <div id="clash" style="--o:0"><span class="ring"></span><span class="tag"><b>Interferência</b> duto × viga · 10º pav.<em> resolvida no modelo</em></span></div>
-
-    <section class="cap" data-scene="final" data-a="0.14" data-b="0.92">
-      <h2>Concreto, madeira <em>e luz.</em></h2>
-      <p>Concreto aparente, brises de freijó, uma lâmina inteira de travertino e varandas deslocadas que respiram verde. Vinte casas sobrepostas, uma por andar.</p>
-    </section>
-
-    <section class="cap" data-scene="entrada" data-a="0.12" data-b="0.6">
-      <h2>A entrada, <em>em silêncio.</em></h2>
-      <p>Pé-direito duplo, mármore, madeira e luz indireta. O jardim começa do lado de dentro.</p>
-    </section>
-
-    <section class="cap" data-scene="elevador" data-a="0.04" data-b="0.4">
-      <h2>Um elevador <em>só seu.</em></h2>
-      <p>Privativo e panorâmico. Ele abre direto no seu hall.</p>
-    </section>
-    <div id="elev" style="opacity:0"><small>Pavimento</small><b id="elev-n">T</b><span class="arrow">▲</span></div>
-
-    <ul id="rooms">
-      <li data-room="hall" data-a="0.02" data-b="0.24"><b>Hall privativo</b><small></small></li>
-      <li data-room="living" data-a="0.3" data-b="0.52"><b>Living</b><small></small></li>
-      <li data-room="jantar" data-a="0.5" data-b="0.64"><b>Sala de jantar</b><small></small></li>
-      <li data-room="cozinha" data-a="0.63" data-b="0.78"><b>Cozinha integrada</b><small></small></li>
-      <li data-a="0.8" data-b="0.92"><b>Varanda gourmet</b><small>52,5 m²</small></li>
-    </ul>
-    <section class="cap cap-end" data-scene="apto" data-a="0.9" data-b="1.08">
-      <h2>Uma casa <em>no céu.</em></h2>
-      <p>400 m² · 4 suítes · elevador privativo · 4 vagas</p>
-    </section>
-
-    <div id="progress">
-      <span id="prog-n">01</span>
-      <span class="bar"><i id="prog" style="--p:0"></i></span>
-      <span id="prog-label">Terreno</span>
-      <button id="skip" data-cursor type="button">Pular a visita ↓</button>
-    </div>
-  </div>
-
-  <main>
-    <section id="cine" aria-label="Visita cinematográfica"></section>
-
-    <!-- ═══════════ conteúdo institucional ═══════════ -->
-    <section id="manifesto" class="dark sheet">
+<img id="journey-fallback" src="/cinema/abertura/poster.webp" alt="Referência ilustrativa do terreno e da cidade">
+<div id="journey-shade"></div>
+<header id="visit-top"><a href="#journey" class="visit-brand" aria-label="Áurea, início">ÁUREA<span>ARQUITETURA PARA VIVER</span></a><nav aria-label="Navegação principal"><a href="#manifesto">O projeto</a><a href="#plantas">Planta</a><a href="#galeria">Galeria</a><button id="journey-motion" type="button" aria-pressed="false">Reduzir movimento</button></nav></header>
+<div id="journey-loading" role="status"><strong>ÁUREA</strong><span>Preparando o percurso completo</span><i></i></div>
+<div id="scene-wait" role="status">Preparando este ambiente…</div>
+<section id="journey" aria-label="Visita 3D guiada pela rolagem"><h1 class="sr-only">Áurea: do terreno ao apartamento</h1></section>
+<div id="journey-ui">
+<div id="journey-caption"><span id="journey-eyebrow">Terreno</span><h2 id="journey-title">Toda história começa com um lugar.</h2><p id="journey-copy">Uma nova perspectiva sobre a cidade.</p><button id="explore-scene" class="film-play" type="button" aria-pressed="false" hidden>Explorar em 3D</button> <button id="timelapse-play" class="film-play" type="button" aria-pressed="false" hidden>Ver timelapse</button></div>
+<div id="explore-controls" hidden aria-label="Controles de exploração 3D"><span>Arraste para girar. Role para aproximar.</span><div><button data-orbit="left" aria-label="Girar para a esquerda">Girar à esquerda</button><button data-orbit="right" aria-label="Girar para a direita">Girar à direita</button><button data-orbit="up" aria-label="Olhar de cima">De cima</button><button data-orbit="down" aria-label="Olhar de baixo">De baixo</button><button data-orbit="in" aria-label="Aproximar">+</button><button data-orbit="out" aria-label="Afastar">−</button></div></div>
+<div id="journey-count" hidden><b id="journey-floor">00</b><span id="floor-caption">de 20 pavimentos</span></div>
+<div id="journey-disciplines" hidden aria-label="Camadas do edifício"><button data-mode="architecture" aria-pressed="true">Arquitetura</button><button data-mode="structure" aria-pressed="false">Estrutura</button><button data-mode="systems" aria-pressed="false">Instalações</button></div>
+<div id="journey-controls"><span class="tour-note">ESTUDO CONCEITUAL</span><div class="journey-track"><i id="journey-progress"></i></div><span id="journey-label">Terreno</span><label class="jump"><span class="sr-only">Ir para uma etapa do passeio</span><select id="journey-chapter" aria-label="Ir para uma etapa do passeio"></select></label><button id="journey-next" type="button">Próxima etapa</button></div>
+</div>
+<main id="project-content"><section id="manifesto" class="dark sheet">
       <p class="eyebrow reveal">Prumo Arquitetura & BIM</p>
       <h2 class="mega split">Projetamos o edifício inteiro <em>antes do primeiro tijolo.</em></h2>
       <div class="cols">
@@ -126,13 +32,7 @@
         <div class="stat reveal"><b data-count="4">0</b><span>suítes</span></div>
         <div class="stat reveal"><b data-count="80">0</b><span>vagas em 2 subsolos</span></div>
       </div>
-      <div class="stats small">
-        <div class="stat reveal"><b data-count="14">0</b><span>anos de escritório</span></div>
-        <div class="stat reveal"><b data-count="1.2" data-dec="1">0</b><span>milhão de m² modelados</span></div>
-        <div class="stat reveal"><b data-count="96">0</b><span>edifícios entregues em BIM</span></div>
-        <div class="stat reveal"><b data-count="1840">0</b><span>interferências resolvidas no ÁUREA</span></div>
-      </div>
-      <p class="note reveal">Números demonstrativos, até recebermos os dados oficiais.</p>
+      <p class="note reveal">Áurea e Prumo são conceitos demonstrativos. O passeio usa uma reconstrução 3D interpretativa das referências visuais, sem precisão de levantamento arquitetônico. O edifício, as áreas e os serviços ilustram uma proposta de apresentação.</p>
     </section>
 
     <section id="bim" class="light">
@@ -156,12 +56,12 @@
         <h2 class="big split">Cada ângulo, <em>antes de existir.</em></h2>
       </div>
       <div class="gal">
-        <figure class="g1 reveal"><img src="/renders/fachada.webp" alt="Fachada do ÁUREA ao entardecer" loading="lazy" decoding="async" /><figcaption>A lâmina de pedra <em>· fachada leste</em></figcaption></figure>
-        <figure class="g2 reveal"><img src="/renders/living.webp" alt="Living do apartamento do 18º andar" loading="lazy" decoding="async" /><figcaption>O living <em>· 78,8 m²</em></figcaption></figure>
+        <figure class="g1 reveal"><img src="/cinema/fachada/poster.webp" alt="Fachada do ÁUREA ao entardecer" loading="lazy" decoding="async" /><figcaption>A lâmina de pedra <em>· fachada leste</em></figcaption></figure>
+        <figure class="g2 reveal"><img src="/cinema/apto-living/poster.webp" alt="Living do apartamento do 18º andar" loading="lazy" decoding="async" /><figcaption>O living <em>· 78,8 m²</em></figcaption></figure>
         <figure class="g3 reveal"><img src="/renders/estrutura.webp" alt="Estrutura em construção no modelo BIM" loading="lazy" decoding="async" /><figcaption>Estrutura <em>· modelo federado</em></figcaption></figure>
-        <figure class="g4 reveal"><img src="/renders/cozinha.webp" alt="Cozinha com ilha de mármore" loading="lazy" decoding="async" /><figcaption>A ilha de mármore</figcaption></figure>
+        <figure class="g4 reveal"><img src="/cinema/apto-cozinha/poster.webp" alt="Cozinha com ilha de mármore" loading="lazy" decoding="async" /><figcaption>A ilha de mármore</figcaption></figure>
         <figure class="g5 reveal"><img src="/renders/garagem.webp" alt="Corte 3D dos subsolos" loading="lazy" decoding="async" /><figcaption>Subsolos em corte <em>· 80 vagas</em></figcaption></figure>
-        <figure class="g6 reveal"><img src="/renders/lobby.webp" alt="Lobby com pé-direito duplo" loading="lazy" decoding="async" /><figcaption>O lobby <em>· pé-direito de 7 m</em></figcaption></figure>
+        <figure class="g6 reveal"><img src="/cinema/lobby/poster.webp" alt="Lobby com pé-direito duplo" loading="lazy" decoding="async" /><figcaption>O lobby <em>· pé-direito de 7 m</em></figcaption></figure>
       </div>
     </section>
 
@@ -193,7 +93,7 @@
         <p class="reveal"><b>Planejamento 4D.</b> O cronograma da obra é ligado aos elementos do modelo: dá para ver o prédio subir semana a semana.</p>
         <p class="reveal"><b>Modelo as built.</b> Entregamos ao condomínio o edifício digital para manutenção e reformas futuras.</p>
         <p class="reveal"><b>IFC aberto.</b> Arquivos interoperáveis com qualquer projetista, construtora ou software de orçamento.</p>
-        <p class="reveal"><b>Visualização imersiva.</b> O mesmo modelo vira render, tour e este site, sem refazer nada.</p>
+        <p class="reveal"><b>Visualização imersiva.</b> Cenas imersivas e um modelo 3D ajudam a explorar o conceito antes da obra.</p>
       </div>
     </section>
 
@@ -242,23 +142,17 @@
           <select name="tipo"><option>Edifício residencial</option><option>Residência unifamiliar</option><option>Corporativo</option><option>Compatibilização BIM</option><option>Modelagem Revit / as built</option></select></label>
         <label><span>Área aproximada (m²)</span><input name="area" inputmode="numeric" /></label>
         <label class="full"><span>Conte sobre o projeto</span><textarea name="msg" rows="3"></textarea></label>
-        <button type="submit" class="pill big" data-cursor>Enviar pedido</button>
-        <p id="form-ok" class="form-ok" hidden>Pedido montado. Abrimos o seu e-mail com tudo preenchido.</p>
+        <button type="submit" class="pill big" data-cursor>Pré-visualizar pedido</button>
+        <p id="form-ok" class="form-ok" hidden>Esta é uma demonstração. Nenhum dado foi enviado.</p>
       </form>
     </section>
 
     <footer id="contato" class="dark">
       <div class="foot-cols">
         <p>Prumo Arquitetura & BIM<br />São Paulo · SP</p>
-        <p><a href="mailto:contato@prumo.example" data-cursor>contato@prumo.example</a><br />Projeto demonstrativo</p>
-        <p><a href="#cine" data-cursor>Voltar ao início ↑</a></p>
+        <p>Uma demonstração Katoya<br />Arquitetura conceitual · imagens ilustrativas</p>
+        <p><a href="#journey" data-cursor>Voltar ao início</a></p>
       </div>
       <div class="foot-word" aria-hidden="true">ÁUREA</div>
     </footer>
-  </main>
-
-  <div id="cursor" aria-hidden="true"><i></i></div>
-  <noscript><p style="padding:2rem;color:#fff">Ative o JavaScript para ver a experiência 3D.</p></noscript>
-  <script type="module" src="/src/main.js"></script>
-</body>
-</html>
+  </main><noscript><style>#journey-loading,#scene-wait,#journey-ui,#journey,#experience{display:none}.reveal{opacity:1;transform:none}</style><p>Ative JavaScript para percorrer o edifício em 3D. A apresentação permanece disponível.</p></noscript><script type="module" src="/src/journey/main.js"></script></body></html>

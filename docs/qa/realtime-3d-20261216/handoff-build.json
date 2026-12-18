@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-16",
+  "dependencyInstall": "npm ci --ignore-scripts",
+  "testsCommand": "npm test",
+  "testsPassed": 7,
+  "buildCommand": "npm run build",
+  "buildPassed": true,
+  "outputScript": "/assets/main-CgdeU2pH.js",
+  "outputStylesheet": "/assets/main-Bv8USoAq.css",
+  "sameBuildOutputNamesAsBrowserVerifiedSite": true,
+  "gitDiffCheck": "one extra blank line at EOF in copied src/journey/city.js; retained to preserve byte-identical runtime inputs",
+  "sourceCredentialAndPrivatePathScan": "no matches in text files",
+  "newBrowserRunRequired": false,
+  "reason": "32 active inputs byte-identical to the browser-verified source; only packaging, documentation and test command changed.",
+  "bedroomsImplemented": false,
+  "completeApartmentTourImplemented": false
+}
