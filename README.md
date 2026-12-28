@@ -1,12 +1,14 @@
-# ÁUREA · visita 3D da construção ao apartamento
+# ÁUREA · a 3D visit from construction to apartment
 
-Demonstração conceitual do portfólio Katoya, baseada no projeto original de Pedro. O passeio atual mostra terreno, desenho, fundações, construção dos vinte pavimentos, fachada, lobby, elevador, living, jantar e cozinha.
+[Versão em português](README.pt-BR.md)
 
-A construção usa geometria 3D em tempo real. A rolagem controla as etapas; **Explorar em 3D** permite girar e aproximar o edifício. **Ver timelapse** reproduz automaticamente a sequência de construção. Há camadas de arquitetura, estrutura e instalações, além de movimento reduzido e conteúdo alternativo.
+A concept demo for the Katoya portfolio, based on Pedro's original project. The current tour covers the site, the drawing, the foundations, the construction of all twenty floors, the facade, lobby, elevator, living room, dining room, kitchen and master suite.
 
-## Executar
+The construction uses real-time 3D geometry. Scrolling controls the stages. **Explorar em 3D** (Explore in 3D) lets you rotate and zoom in on the building, and **Ver timelapse** (Watch timelapse) plays the construction sequence automatically. There are architecture, structure and building-systems layers, plus reduced motion and alternative content.
 
-Use Node 22.12+ ou outra versão compatível com Vite 8.
+## Running
+
+Use Node 22.12+ or another version compatible with Vite 8.
 
 ```sh
 npm ci
@@ -14,25 +16,27 @@ npm test
 npm run dev
 ```
 
-Desenvolvimento: `http://localhost:4180`. Para gerar a versão estática:
+Development server: `http://localhost:4180`. To generate the static version:
 
 ```sh
 npm run build
 npm run preview
 ```
 
-## Revisão do Pedro
+## Documentation
 
-- [Entrega técnica, arquivos, validação e limites](docs/AUREA-3D-HANDOFF.md).
-- [Sugestões: quatro suítes e tour completo pelo apartamento](docs/AUREA-PROXIMOS-PASSOS.md).
-- [Capturas e verificações](docs/qa/realtime-3d-20261216/).
-- [Fonte Blender do prédio](models/source/aurea-construction-pbr.blend).
-- [Documentação histórica da implementação original](docs/ARQUITETURA-ORIGINAL.md).
+These documents are in Portuguese.
 
-O ponto de entrada atual é `src/journey/main.js`. Os módulos anteriores de `src/world`, `src/core` e `src/seq` permanecem como referência; seus parâmetros de benchmark e conclusões de desempenho não comprovam o desempenho desta revisão.
+- [Technical handoff: files, validation and limits](docs/AUREA-3D-HANDOFF.md)
+- [Suggestions: four suites and a full apartment tour](docs/AUREA-PROXIMOS-PASSOS.md)
+- [Screenshots and checks](docs/qa/realtime-3d-20261216/)
+- [Blender source of the building](models/source/aurea-construction-pbr.blend)
+- [Historical documentation of the original implementation](docs/ARQUITETURA-ORIGINAL.md)
 
-## Limites atuais
+The current entry point is `src/journey/main.js`. The earlier modules in `src/world`, `src/core` and `src/seq` remain as reference; their benchmark parameters and performance conclusions do not prove the performance of this revision.
 
-Áurea e Prumo são conceitos demonstrativos, não um imóvel em oferta ou projeto executivo. O edifício foi reconstruído visualmente, sem levantamento arquitetônico medido. Planta e GLBs ainda precisam ser compatibilizados; as quatro suítes constam na planta legada, mas ainda não integram o tour 3D atual. O acabamento em tempo real não equivale integralmente aos renders estáticos.
+## Current limits
 
-O formulário permite apenas pré-visualizar um pedido; não envia dados nem confirma atendimento. Esta revisão não inclui credenciais, contas, pagamentos, backend comercial ou publicação automática no domínio do Pedro.
+Áurea and Prumo are demonstration concepts, not a property for sale or a construction-ready design. The building was reconstructed visually, without a measured architectural survey. The real-time finish does not fully match the static renders. Of the four suites in the floor plan, only the master suite is part of the 3D tour so far.
+
+The form only previews a request. It does not send data or confirm any service. This revision does not include credentials, accounts, payments, a commercial backend or automatic publishing to Pedro's domain.
